@@ -5,29 +5,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>View Source: notes from the build</title>
 <meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
-<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
-<nav><a href="index.html">View Source</a>, <a href="glossary.html">Glossary</a>, <a href="about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
-<p class="lede">↓ Notes from the build. The tech behind things I made, explained plainly.</p>
-<div class="entries">
-<div class="entry"><a href="lessons/rss-feed.html">“RSS feed”</a><br>Data, used in The Margins, 2026</div>
-<div class="entry"><a href="lessons/api.html">“API”</a><br>Data, used in Railway, Kadala, 2026</div>
-<div class="entry"><a href="lessons/json.html">“JSON”</a><br>Data, used in every project, 2026</div>
-<div class="entry"><a href="lessons/http.html">“HTTP and status codes”</a><br>The web, used in every site, 2026</div>
-<div class="entry"><a href="lessons/cors.html">“CORS”</a><br>The web, used in Kadala, 2026</div>
-<div class="entry"><a href="lessons/serverless-functions.html">“Serverless function”</a><br>Backend, used in Kadala, Railway, 2026</div>
-<div class="entry"><a href="lessons/api-keys-and-secrets.html">“API keys and secrets”</a><br>Backend, used in Kadala, Railway, The Margins, 2026</div>
-<div class="entry"><a href="lessons/localstorage.html">“localStorage”</a><br>The browser, used in Kadala, planner-2027, 2026</div>
-<div class="entry"><a href="lessons/security-rules.html">“Firebase and security rules”</a><br>Backend, used in Kadala, LostandFound, 2026</div>
-<div class="entry"><a href="lessons/github-actions-and-cron.html">“GitHub Actions and cron”</a><br>Automation, used in The Margins, Railway, 2026</div>
-<div class="entry"><a href="lessons/static-sites-and-pages.html">“Static sites and GitHub Pages”</a><br>Hosting, used in most projects, 2026</div>
-<div class="entry"><a href="lessons/regex.html">“Regular expressions”</a><br>Text, used in Kadala, The Margins, 2026</div>
-<div class="entry"><a href="lessons/prompts-and-llms.html">“LLMs and prompts”</a><br>AI, used in Kadala, 2026</div>
-<div class="entry"><a href="lessons/pwa-and-service-workers.html">“PWA and service workers”</a><br>The browser, used in Kadala, 2026</div>
+<header class="top"><a class="mark" href="index.html">View Source</a><nav><a href="index.html#notes">Notes</a><a href="glossary.html">Glossary</a><a href="about.html">About</a><a href="https://github.com/abhiramiramadas">Projects ↗</a></nav></header>
+<section class="hero" aria-label="View Source">
+<canvas data-field="hero" data-seed="3" aria-hidden="true"></canvas>
+<div class="hero-text"><h1>VIEW<br>SOURCE</h1><p>How the things I built <em>actually work</em>, explained plainly, with examples from my own code.</p></div>
+</section>
+<section class="section" id="notes">
+<div class="section-head"><h2>14 notes, <em>all connected</em></h2><span class="label">Hover a window · click to read</span></div>
+<div class="web"><svg class="wires" aria-hidden="true"></svg><div class="hub">view-source</div>
+<a class="win" href="lessons/rss-feed.html" style="left:50.0%;top:10.0%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>RSS feed</b><small>Data · The Margins</small></span></a>
+<a class="win" href="lessons/api.html" style="left:65.9%;top:28.2%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>API</b><small>Data · Railway, Kadala</small></span></a>
+<a class="win" href="lessons/json.html" style="left:81.3%;top:25.1%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>JSON</b><small>Data · every project</small></span></a>
+<a class="win" href="lessons/http.html" style="left:77.0%;top:48.8%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>HTTP and status codes</b><small>The web · every site</small></span></a>
+<a class="win" href="lessons/cors.html" style="left:89.0%;top:58.9%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>CORS</b><small>The web · Kadala</small></span></a>
+<a class="win" href="lessons/serverless-functions.html" style="left:67.8%;top:70.3%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>Serverless function</b><small>Backend · Kadala, Railway</small></span></a>
+<a class="win" href="lessons/api-keys-and-secrets.html" style="left:67.4%;top:86.0%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>API keys and secrets</b><small>Backend · Kadala, Railway, The Margins</small></span></a>
+<a class="win" href="lessons/localstorage.html" style="left:45.2%;top:76.6%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>localStorage</b><small>The browser · Kadala, planner-2027</small></span></a>
+<a class="win" href="lessons/security-rules.html" style="left:32.6%;top:86.0%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>Firebase and security rules</b><small>Backend · Kadala, LostandFound</small></span></a>
+<a class="win" href="lessons/github-actions-and-cron.html" style="left:26.2%;top:62.8%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>GitHub Actions and cron</b><small>Automation · The Margins, Railway</small></span></a>
+<a class="win" href="lessons/static-sites-and-pages.html" style="left:11.0%;top:58.9%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>Static sites and GitHub Pages</b><small>Hosting · most projects</small></span></a>
+<a class="win" href="lessons/regex.html" style="left:25.2%;top:39.4%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>Regular expressions</b><small>Text · Kadala, The Margins</small></span></a>
+<a class="win" href="lessons/prompts-and-llms.html" style="left:18.7%;top:25.1%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>LLMs and prompts</b><small>AI · Kadala</small></span></a>
+<a class="win" href="lessons/pwa-and-service-workers.html" style="left:42.8%;top:24.0%"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>PWA and service workers</b><small>The browser · Kadala</small></span></a>
 </div>
-<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+<div class="list"><a class="win" href="lessons/rss-feed.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>RSS feed</b><small>Data · The Margins</small></span></a><a class="win" href="lessons/api.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>API</b><small>Data · Railway, Kadala</small></span></a><a class="win" href="lessons/json.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>JSON</b><small>Data · every project</small></span></a><a class="win" href="lessons/http.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>HTTP and status codes</b><small>The web · every site</small></span></a><a class="win" href="lessons/cors.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>CORS</b><small>The web · Kadala</small></span></a><a class="win" href="lessons/serverless-functions.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>Serverless function</b><small>Backend · Kadala, Railway</small></span></a><a class="win" href="lessons/api-keys-and-secrets.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>API keys and secrets</b><small>Backend · Kadala, Railway, The Margins</small></span></a><a class="win" href="lessons/localstorage.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>localStorage</b><small>The browser · Kadala, planner-2027</small></span></a><a class="win" href="lessons/security-rules.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>Firebase and security rules</b><small>Backend · Kadala, LostandFound</small></span></a><a class="win" href="lessons/github-actions-and-cron.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>GitHub Actions and cron</b><small>Automation · The Margins, Railway</small></span></a><a class="win" href="lessons/static-sites-and-pages.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>Static sites and GitHub Pages</b><small>Hosting · most projects</small></span></a><a class="win" href="lessons/regex.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>Regular expressions</b><small>Text · Kadala, The Margins</small></span></a><a class="win" href="lessons/prompts-and-llms.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>LLMs and prompts</b><small>AI · Kadala</small></span></a><a class="win" href="lessons/pwa-and-service-workers.html"><span class="xy"></span><span class="bar"><i></i><i></i><i></i></span><span class="body"><b>PWA and service workers</b><small>The browser · Kadala</small></span></a></div>
+</section>
+<section class="section">
+<div class="cols"><div><div class="label">Data</div><ul><li><a href="lessons/rss-feed.html">RSS feed</a></li><li><a href="lessons/api.html">API</a></li><li><a href="lessons/json.html">JSON</a></li></ul></div>
+<div><div class="label">The web</div><ul><li><a href="lessons/http.html">HTTP and status codes</a></li><li><a href="lessons/cors.html">CORS</a></li></ul></div>
+<div><div class="label">Backend</div><ul><li><a href="lessons/serverless-functions.html">Serverless function</a></li><li><a href="lessons/api-keys-and-secrets.html">API keys and secrets</a></li><li><a href="lessons/security-rules.html">Firebase and security rules</a></li></ul></div>
+<div><div class="label">The browser</div><ul><li><a href="lessons/localstorage.html">localStorage</a></li><li><a href="lessons/pwa-and-service-workers.html">PWA and service workers</a></li></ul></div>
+<div><div class="label">Automation</div><ul><li><a href="lessons/github-actions-and-cron.html">GitHub Actions and cron</a></li></ul></div>
+<div><div class="label">Hosting</div><ul><li><a href="lessons/static-sites-and-pages.html">Static sites and GitHub Pages</a></li></ul></div>
+<div><div class="label">Text</div><ul><li><a href="lessons/regex.html">Regular expressions</a></li></ul></div>
+<div><div class="label">AI</div><ul><li><a href="lessons/prompts-and-llms.html">LLMs and prompts</a></li></ul></div></div>
+</section>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
 </body>
 </html>

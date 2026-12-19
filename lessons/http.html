@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HTTP and status codes: View Source</title>
-<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<meta name="description" content="The way a browser or program asks a server for something, and the numbered answer it gets back.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
-<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
-<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">Projects ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="8" aria-hidden="true"></canvas></div>
 <article>
-<h1>“HTTP and status codes”</h1>
-<p class="cap">The web, used in every site, 2026</p>
-<p>The way a browser or program asks a server for something, and the numbered answer it gets back.</p>
+<div class="label">The web · used in every site · note 04</div>
+<h1>HTTP and status codes</h1>
+<p class="one">The way a browser or program asks a server for something, and the numbered answer it gets back.</p>
 <h2>Think of it like</h2>
-<p>Ordering at a counter. You say what you want (the request); they hand it over, or say &quot;sold out&quot; or &quot;staff only&quot; (the status).</p>
+<p class="like">Ordering at a counter. You say what you want (the request); they hand it over, or say &quot;sold out&quot; or &quot;staff only&quot; (the status).</p>
 <h2>How it works</h2>
 <p>Each request has a <b>method</b>. <code>GET</code> asks for something, like opening a page. <code>POST</code> sends something, like submitting a form.</p>
 <p>The server answers with a <b>status code</b>:</p>
@@ -25,8 +29,8 @@
 <p>Open DevTools (F12), go to the <b>Network</b> tab and reload any page. Every line is one HTTP request. Click one and find its method and status code.</p>
 <h2>Where I used it</h2>
 <p>Kadala's recipe reader answers 405 to a GET, 401 when you're not signed in, and 429 after 20 reads in an hour. Seeing which code comes back tells you exactly what went wrong.</p>
-<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="cors.html">CORS</a></p>
+<div class="nextprev"><a href="json.html">← JSON</a><a href="cors.html">CORS →</a></div>
 </article>
-<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
 </body>
 </html>

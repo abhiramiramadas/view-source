@@ -4,33 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Firebase and security rules: View Source</title>
-<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<meta name="description" content="Firebase is a ready-made login and database from Google; security rules decide who may read or write each piece of data.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
-<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
-<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">Projects ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="13" aria-hidden="true"></canvas></div>
 <article>
-<h1>“Firebase and security rules”</h1>
-<p class="cap">Backend, used in Kadala, LostandFound, 2026</p>
-<p>Firebase is a ready-made login and database from Google; security rules decide who may read or write each piece of data.</p>
+<div class="label">Backend · used in Kadala, LostandFound · note 09</div>
+<h1>Firebase and security rules</h1>
+<p class="one">Firebase is a ready-made login and database from Google; security rules decide who may read or write each piece of data.</p>
 <h2>Think of it like</h2>
-<p>A shared apartment building. Anyone can see the building&#x27;s address, but each tenant&#x27;s key only opens their own flat.</p>
+<p class="like">A shared apartment building. Anyone can see the building&#x27;s address, but each tenant&#x27;s key only opens their own flat.</p>
 <h2>How it works</h2>
 <p><b>Firebase Authentication</b> handles login, such as "Sign in with Google", and gives each person a user ID (<code>uid</code>).</p>
 <p><b>Firestore</b> stores data as <b>documents</b> (like JSON objects) inside <b>collections</b> (like folders), such as <code>users/{uid}</code>.</p>
 <p>The browser talks to Firestore directly, and the project's address is public. So the <b>rules</b> are what keep data safe. They're checked on Google's side for every single read and write.</p>
 <h2>Try it</h2>
-<pre>match /users/{uid} {
+<pre><code>match /users/{uid} {
   allow read, write: if request.auth != null
                      &amp;&amp; request.auth.uid == uid;
-}</pre>
+}</code></pre>
 <p>That rule means: you can only touch the document whose name is your own user ID. In the Firebase console, use the Rules Playground to test reading someone else's document. It should be denied.</p>
 <h2>Where I used it</h2>
 <p><a href="https://github.com/abhiramiramadas/kadala">Kadala</a> keeps each person's kitchen at <code>users/{uid}</code> with exactly that rule. <a href="https://github.com/abhiramiramadas/LostandFound">LostandFound</a> lets anyone read posts, but keeps each post's owner token private so only the poster can mark it returned.</p>
-<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="github-actions-and-cron.html">GitHub Actions and cron</a></p>
+<div class="nextprev"><a href="localstorage.html">← localStorage</a><a href="github-actions-and-cron.html">GitHub Actions and cron →</a></div>
 </article>
-<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
 </body>
 </html>

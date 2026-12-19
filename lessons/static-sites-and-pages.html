@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Static sites and GitHub Pages: View Source</title>
-<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<meta name="description" content="A static site is just files (HTML, CSS, JS, images) with no server code; GitHub Pages puts them online for free.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
-<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
-<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">Projects ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="15" aria-hidden="true"></canvas></div>
 <article>
-<h1>“Static sites and GitHub Pages”</h1>
-<p class="cap">Hosting, used in most projects, 2026</p>
-<p>A static site is just files (HTML, CSS, JS, images) with no server code; GitHub Pages puts them online for free.</p>
+<div class="label">Hosting · used in most projects · note 11</div>
+<h1>Static sites and GitHub Pages</h1>
+<p class="one">A static site is just files (HTML, CSS, JS, images) with no server code; GitHub Pages puts them online for free.</p>
 <h2>Think of it like</h2>
-<p>A printed poster versus a shop assistant. A poster shows everyone the same thing and costs nothing to keep up.</p>
+<p class="like">A printed poster versus a shop assistant. A poster shows everyone the same thing and costs nothing to keep up.</p>
 <h2>How it works</h2>
 <p>When someone opens a static site, the host just sends the files. All the clever parts run in the visitor's browser. That's why it's fast, free and hard to break.</p>
 <p><b>GitHub Pages</b> serves a repo's files at <code>username.github.io/repo-name</code>. You can deploy straight from the main branch, or have a GitHub Action build and upload the files.</p>
@@ -26,8 +30,8 @@
 <p>This site is a static site. Right-click and choose <b>View Page Source</b>: that's the whole thing, nothing hidden.</p>
 <h2>Where I used it</h2>
 <p>Kadala, The Margins, planner-2027 and this site are on GitHub Pages. Railway and radar are on Vercel, because they need functions too.</p>
-<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="regex.html">Regular expressions</a></p>
+<div class="nextprev"><a href="github-actions-and-cron.html">← GitHub Actions and cron</a><a href="regex.html">Regular expressions →</a></div>
 </article>
-<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
 </body>
 </html>

@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CORS: View Source</title>
-<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<meta name="description" content="A browser rule that stops a page on one site from reading answers from another site, unless that site allows it.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
-<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
-<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">Projects ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="9" aria-hidden="true"></canvas></div>
 <article>
-<h1>“CORS”</h1>
-<p class="cap">The web, used in Kadala, 2026</p>
-<p>A browser rule that stops a page on one site from reading answers from another site, unless that site allows it.</p>
+<div class="label">The web · used in Kadala · note 05</div>
+<h1>CORS</h1>
+<p class="one">A browser rule that stops a page on one site from reading answers from another site, unless that site allows it.</p>
 <h2>Think of it like</h2>
-<p>A building&#x27;s security desk. You can walk up to any office, but you only get in if that office has put your name on the list.</p>
+<p class="like">A building&#x27;s security desk. You can walk up to any office, but you only get in if that office has put your name on the list.</p>
 <h2>How it works</h2>
 <p>CORS stands for Cross-Origin Resource Sharing. An <b>origin</b> is a site's address: <code>https://abhiramiramadas.github.io</code> is one origin, <code>https://www.instagram.com</code> another.</p>
 <p>Without this rule, any page you visit could quietly read your email or bank pages in the background using your logins. So the browser blocks it by default.</p>
@@ -25,8 +29,8 @@
 <p>On any site, open the console and run <code>fetch("https://www.instagram.com")</code>. You'll see a red CORS error. Your browser is protecting you.</p>
 <h2>Where I used it</h2>
 <p>It's why <a href="https://github.com/abhiramiramadas/kadala">Kadala</a> can't read an Instagram reel from its link, and why <code>api/extract.js</code> names Kadala's site in its CORS header so only Kadala can use it.</p>
-<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="serverless-functions.html">Serverless function</a></p>
+<div class="nextprev"><a href="http.html">← HTTP and status codes</a><a href="serverless-functions.html">Serverless function →</a></div>
 </article>
-<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
 </body>
 </html>

@@ -4,32 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>API: View Source</title>
-<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<meta name="description" content="A set of web addresses a service offers for programs to use, instead of pages for people.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
-<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
-<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">Projects ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="6" aria-hidden="true"></canvas></div>
 <article>
-<h1>“API”</h1>
-<p class="cap">Data, used in Railway, Kadala, 2026</p>
-<p>A set of web addresses a service offers for programs to use, instead of pages for people.</p>
+<div class="label">Data · used in Railway, Kadala · note 02</div>
+<h1>API</h1>
+<p class="one">A set of web addresses a service offers for programs to use, instead of pages for people.</p>
 <h2>Think of it like</h2>
-<p>A restaurant&#x27;s kitchen window. You don&#x27;t walk into the kitchen: you hand an order through the window in the format they expect, and food comes back.</p>
+<p class="like">A restaurant&#x27;s kitchen window. You don&#x27;t walk into the kitchen: you hand an order through the window in the format they expect, and food comes back.</p>
 <h2>How it works</h2>
 <p>A website gives people pages. An API gives programs data. You send a request to an address (an <b>endpoint</b>), often with some details, and get an answer back, usually as JSON.</p>
 <p>Most APIs want to know who's asking, so they give you an <a href="api-keys-and-secrets.html">API key</a>. Most also have limits on how often you can ask.</p>
 <p>An API is a promise: the service keeps that address working the same way, so your code doesn't break when they redesign their website. Pulling data out of the website itself is <b>scraping</b>, and it breaks often.</p>
 <h2>Try it</h2>
-<pre>fetch("https://api.example.com/trains?station=NYY")
+<pre><code>fetch("https://api.example.com/trains?station=NYY")
   .then(r =&gt; r.json())
-  .then(data =&gt; console.log(data));</pre>
+  .then(data =&gt; console.log(data));</code></pre>
 <p>Open your browser's console (F12) on any page and paste a <code>fetch</code> to a public API, such as <code>https://api.github.com/users/abhiramiramadas</code>. Look at what comes back.</p>
 <h2>Where I used it</h2>
 <p><a href="https://github.com/abhiramiramadas/railway">Railway</a> asks the RailRadar API where trains are, to guess when a level-crossing gate will close. <a href="https://github.com/abhiramiramadas/kadala">Kadala</a> asks Google's Gemini API to read a cooking video.</p>
-<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="json.html">JSON</a></p>
+<div class="nextprev"><a href="rss-feed.html">← RSS feed</a><a href="json.html">JSON →</a></div>
 </article>
-<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
 </body>
 </html>

@@ -12,7 +12,7 @@ RSS feeds · APIs · JSON · HTTP and status codes · CORS · serverless functio
 
 ## How it's made
 
-Plain HTML and one small stylesheet, on purpose. No framework, no build step: every page is a file in this repo. Hosted on GitHub Pages from the `main` branch.
+Plain HTML, one stylesheet and one small script, on purpose. No framework, no build step: every page is a file in this repo. The dotted landscapes are drawn live with ordered (Bayer) dithering in [`site.js`](site.js). Type: Silkscreen, Inter, JetBrains Mono and Instrument Serif. Hosted on GitHub Pages from the `main` branch.
 
 To add a note, copy any file in `lessons/`, change the words, and add a line for it on `index.html`.
 
