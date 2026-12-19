@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataSleuth: View Source</title>
+<meta name="description" content="An analytics agent that plans, runs real pandas queries on pinned datasets, and checks its own claims before reporting.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<script defer src="../site.js?v=5"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="111" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">AI agent · project</div>
+<h1>DataSleuth</h1>
+<p class="one">An analytics agent that plans, runs real pandas queries on pinned datasets, and checks its own claims before reporting.</p>
+<dl class="meta"><dt>Built with</dt><dd>Python · Anthropic API (tool use) · pandas · AST sandbox</dd><dt>Live</dt><dd><a href="https://abhiramiramadas.github.io/datasleuth/">abhiramiramadas.github.io/datasleuth ↗</a></dd><dt>Code</dt><dd><a href="https://github.com/abhiramiramadas/datasleuth">github.com/abhiramiramadas/datasleuth ↗</a></dd></dl>
+<div class="learned"><div class="label">One thing I learned</div><h3>Don&#x27;t trust a number an AI wrote: re-run it</h3><p>Language models can state a wrong number confidently. Here every finding must point to the exact query that produced it, and an independent checker re-runs each query outside the model. If the claim doesn't match, it goes back to be fixed or dropped. The model also never gets to run arbitrary code: each query is checked against a list of allowed syntax first.</p></div>
+<div class="label" style="margin-top:26px">Notes for this project</div><div class="chips"><a href="../lessons/prompts-and-llms.html">LLMs and prompts</a><a href="../lessons/json.html">JSON</a></div>
+
+<div class="nextprev"><a href="index.html">← All projects</a><a href="../index.html#notes">The notes →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

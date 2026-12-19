@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Margins: View Source</title>
+<meta name="description" content="A daily newspaper made of the best new Substack essays, built from scratch every morning by a GitHub Action.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<script defer src="../site.js?v=5"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="102" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Automation · project</div>
+<h1>The Margins</h1>
+<p class="one">A daily newspaper made of the best new Substack essays, built from scratch every morning by a GitHub Action.</p>
+<dl class="meta"><dt>Built with</dt><dd>Python · feedparser · Gmail over IMAP · Jinja2 · GitHub Actions · GitHub Pages</dd><dt>Live</dt><dd><a href="https://abhiramiramadas.github.io/the-margins/">abhiramiramadas.github.io/the-margins ↗</a></dd><dt>Code</dt><dd><a href="https://github.com/abhiramiramadas/the-margins">github.com/abhiramiramadas/the-margins ↗</a></dd></dl>
+<div class="learned"><div class="label">One thing I learned</div><h3>When a source blocks you, find a second road in, not a way around the wall</h3><p>Substack often refuses requests from GitHub's shared servers, so some mornings the paper came out almost empty. The tempting move was to disguise the requests. Instead I found an honest second route: Substack already emails me every post I subscribe to, with the full article inside. The paper now reads my Gmail too (read-only, with an app password), and it fills up even on blocked days.</p></div>
+<div class="label" style="margin-top:26px">Notes for this project</div><div class="chips"><a href="../lessons/rss-feed.html">RSS feed</a><a href="../lessons/github-actions-and-cron.html">GitHub Actions and cron</a><a href="../lessons/static-sites-and-pages.html">Static sites and GitHub Pages</a><a href="../lessons/api-keys-and-secrets.html">API keys and secrets</a></div>
+<div class="label" style="margin-top:50px;color:var(--accent)">Build story</div><h2>The idea</h2>
+<p>I read a lot of Substack, but the app is a feed that never ends. I wanted the opposite: one finished page each morning, like a newspaper, with only the best new essays from writers I care about, and a link to read each one where it was written.</p>
+<h2>How it works</h2>
+<ol>
+<li><b>6:13 every morning</b> a GitHub Action wakes up (<a href="../lessons/github-actions-and-cron.html">cron</a>).</li>
+<li>It reads 70 newsletters' <a href="../lessons/rss-feed.html">RSS feeds</a>, Substack's category leaderboards for "Across Substack", and new Substack emails in my Gmail.</li>
+<li>It keeps posts from the last few days that haven't run in the past three weeks.</li>
+<li>Each post gets points for my interest words, freshness, a picture and length. People I follow get a head start; paywalled posts lose points.</li>
+<li>Jinja fills the newspaper template, and the edition is committed and published on GitHub Pages. It also writes its own RSS feed and an OPML file of every newsletter.</li>
+</ol>
+<h2>How it grew</h2>
+<ul>
+<li>Started as a section inside my other paper, The Daily Abby. I moved it into its own repo so each paper has one job.</li>
+<li>Added the writers I actually follow, read straight from my Substack following list.</li>
+<li>Added "Across Substack": top newsletters in categories I like, from Substack's public category pages.</li>
+<li>Added the Gmail reader after the blocking problem.</li>
+<li>Gave the paper its own RSS feed, so I can read it in a feed app instead of opening the site.</li>
+</ul>
+<h2>What broke, and how I fixed it</h2>
+<ul>
+<li>Rebuilding the same day skipped that day's stories, because they were already marked as "seen". Fix: forget today's picks before rebuilding.</li>
+<li>Gmail's search timed out on a big mailbox. Fix: use Gmail's own search command (<code>X-GM-RAW</code>) instead of scanning every header.</li>
+<li>Substack's promo emails ("how to grow your Substack") showed up as stories. Fix: skip Substack's own sender addresses.</li>
+<li>My code pushes failed because the robot had committed an edition in the meantime. Fix: pull before pushing.</li>
+</ul>
+<h2>What I'd do differently</h2>
+<p>Start with the email route. Feeds are great for small blogs, but for one big platform the inbox is the more reliable door.</p>
+<div class="nextprev"><a href="index.html">← All projects</a><a href="../index.html#notes">The notes →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

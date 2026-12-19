@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rail Gate Predictor: View Source</title>
+<meta name="description" content="Guesses when a railway level-crossing gate will close, for any of 57,000 crossings in India, with pins, reports and reminders.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<script defer src="../site.js?v=5"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="103" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Web app · project</div>
+<h1>Rail Gate Predictor</h1>
+<p class="one">Guesses when a railway level-crossing gate will close, for any of 57,000 crossings in India, with pins, reports and reminders.</p>
+<dl class="meta"><dt>Built with</dt><dd>HTML, JS · Vercel functions · RailRadar API · OpenStreetMap · GitHub Actions · ntfy</dd><dt>Live</dt><dd><a href="https://railway-topaz.vercel.app">railway-topaz.vercel.app ↗</a></dd><dt>Code</dt><dd><a href="https://github.com/abhiramiramadas/railway">github.com/abhiramiramadas/railway ↗</a> (private)</dd></dl>
+<div class="learned"><div class="label">One thing I learned</div><h3>Don&#x27;t ask a slow server the same question a thousand times: answer it once and save the file</h3><p>I first looked up crossings live from OpenStreetMap's Overpass servers, which were slow and often failed (502, 504). The fix was to stop asking live. A monthly GitHub Action downloads the data once and cuts it into small tile files, so the site just loads a static file for the area you're looking at. Faster, free and it never times out.</p></div>
+<div class="label" style="margin-top:26px">Notes for this project</div><div class="chips"><a href="../lessons/api.html">API</a><a href="../lessons/api-keys-and-secrets.html">API keys and secrets</a><a href="../lessons/serverless-functions.html">Serverless function</a><a href="../lessons/github-actions-and-cron.html">GitHub Actions and cron</a></div>
+<div class="label" style="margin-top:50px;color:var(--accent)">Build story</div><h2>The idea</h2>
+<p>The Melaranoor level crossing near home closes for trains, and you can sit there for ages. Apps like GateTrack exist, but I wanted a simple website: pick a crossing, see when the gate is likely to close next.</p>
+<h2>How it works</h2>
+<ol>
+<li>A Vercel function asks the RailRadar API which trains are near the nearest station, using a secret key that never reaches the browser.</li>
+<li>From each train's position, speed and direction, the site estimates when it reaches the crossing, and so when the gate shuts.</li>
+<li>All 57,259 crossings come from OpenStreetMap, pre-built into small map tiles by a monthly GitHub Action.</li>
+<li>People can pin crossings, report the real status (sent through ntfy), set reminders and share a crossing.</li>
+</ol>
+<h2>What broke, and how I fixed it</h2>
+<ul>
+<li><b>The API key leaked</b> inside an error message shown on the page. Fix: never echo error details to visitors, and rotate the key.</li>
+<li><b>The nearest station's board was incomplete,</b> so trains were missed. Fix: use a bigger station's board (Neyyattinkara) and work out direction from where each train came from.</li>
+<li><b>Overpass servers kept failing.</b> Fix: static tiles built by GitHub Actions, with timeouts, a mirror and a retry.</li>
+<li><b>Every data commit triggered a Vercel deploy,</b> which failed. Fix: a <code>vercel.json</code> in the data branch that turns deploys off there.</li>
+</ul>
+<h2>What I'd do differently</h2>
+<p>Treat every API key as public the moment it appears in a log or error, and design the data pipeline (download → tile → serve) before the user interface.</p>
+<div class="nextprev"><a href="index.html">← All projects</a><a href="../index.html#notes">The notes →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

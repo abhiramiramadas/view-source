@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kadala: View Source</title>
+<meta name="description" content="A kitchen notebook: what&#x27;s in the pantry, what to cook with it, how healthy it is, what to buy next, and recipes pulled out of cooking videos.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<script defer src="../site.js?v=5"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="101" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Web app · project</div>
+<h1>Kadala</h1>
+<p class="one">A kitchen notebook: what&#x27;s in the pantry, what to cook with it, how healthy it is, what to buy next, and recipes pulled out of cooking videos.</p>
+<dl class="meta"><dt>Built with</dt><dd>HTML, CSS, JavaScript modules · localStorage · PWA · Firebase Auth + Firestore · Vercel function · Gemini API</dd><dt>Live</dt><dd><a href="https://abhiramiramadas.github.io/kadala/">abhiramiramadas.github.io/kadala ↗</a></dd><dt>Code</dt><dd><a href="https://github.com/abhiramiramadas/kadala">github.com/abhiramiramadas/kadala ↗</a></dd></dl>
+<div class="learned"><div class="label">One thing I learned</div><h3>The hard part of a feature is often a rule you don&#x27;t control</h3><p>I wanted to paste an Instagram reel link and get the recipe. It turned out Instagram doesn't let any website watch reels, and browsers won't let one site read another (<a href="../lessons/cors.html">CORS</a>). No amount of clever code fixes that. What worked was changing the input: YouTube links (which Gemini can watch officially), uploaded videos, a dish name, or saying the ingredients out loud.</p></div>
+<div class="label" style="margin-top:26px">Notes for this project</div><div class="chips"><a href="../lessons/cors.html">CORS</a><a href="../lessons/serverless-functions.html">Serverless function</a><a href="../lessons/security-rules.html">Firebase and security rules</a><a href="../lessons/pwa-and-service-workers.html">PWA and service workers</a><a href="../lessons/regex.html">Regular expressions</a><a href="../lessons/prompts-and-llms.html">LLMs and prompts</a></div>
+<div class="label" style="margin-top:50px;color:var(--accent)">Build story</div><h2>The idea</h2>
+<p>I'd been given a two-week food plan and kept forgetting what was in my fridge. I wanted one place that knew my pantry, suggested what I could cook right now, told me honestly whether a plate was healthy, and made the shopping list for me. Named after puttu and kadala, the most underrated breakfast in Kerala.</p>
+<h2>How I built it, in order</h2>
+<ol>
+<li><b>The data first.</b> Foods with nutrition per 100 g (calories, protein, carbs, fat, fibre) in <code>data/foods.js</code>, and 31 recipes in <code>data/recipes.js</code>, each ingredient in grams. Everything else is just maths on these two lists.</li>
+<li><b>The pages.</b> One HTML file with a section per tab (Today, Kitchen, Cook, Plan, Shop, Check a plate). The part of the URL after <code>#</code> decides which one shows.</li>
+<li><b>The health score.</b> Out of 100 per serving: protein 30, fibre 25, vegetables by weight 20, calories in range 15, fat share 10. It's a nudge, not a diet.</li>
+<li><b>Saving.</b> Everything goes into <a href="../lessons/localstorage.html">localStorage</a>, so it survives a refresh.</li>
+<li><b>More ingredients.</b> Search was too limited, so I added about 150 more foods with their Malayalam and Hindi names (<i>vazhuthana</i>, <i>chakka</i>, <i>ayala</i>), and the option to add your own.</li>
+<li><b>Portions instead of grams.</b> Nobody weighs chicken, so "1 palm", "1 katori" and "1 cup" turn into grams for you.</li>
+<li><b>Recipes from captions.</b> A rule-based reader (<code>reel.js</code>) finds food names and amounts in pasted text. No AI, works offline.</li>
+<li><b>Login.</b> Google sign-in with Firebase, and each person's kitchen synced to their own Firestore document, protected by <a href="../lessons/security-rules.html">security rules</a>.</li>
+<li><b>Recipes from videos.</b> A small <a href="../lessons/serverless-functions.html">Vercel function</a> holds the Gemini key, checks you're signed in, and asks Gemini to watch a YouTube video or a short uploaded clip.</li>
+<li><b>Cook mode.</b> Big steps, tick-off ingredients, and the screen stays on.</li>
+</ol>
+<h2>Decisions and trade-offs</h2>
+<ul>
+<li><b>No framework, no build step.</b> Plain JS modules load straight in the browser. Easy to read, easy to host free on GitHub Pages.</li>
+<li><b>Save locally first, sync second.</b> The app works offline and instantly; the cloud copy is a backup that follows you.</li>
+<li><b>Rules before AI.</b> The caption reader is free and instant; Gemini is only used for videos, where rules can't help.</li>
+<li><b>Sign-in for the AI feature.</b> So strangers can't use up the free Gemini quota. Plus a cap of 20 reads per person per hour.</li>
+</ul>
+<h2>What broke, and how I fixed it</h2>
+<ul>
+<li>"Chicken" kept matching "chicken thigh" because longer names weren't checked first. Fix: sort names longest first.</li>
+<li>"Tomatoes" didn't match "tomato". Fix: handle plurals (s, es, ies).</li>
+<li>"2 eggs 1 onion" gave the eggs the onion's "1". Fix: a number after a name only counts if a unit follows it.</li>
+<li>Most reels have empty captions. Fix: start from the dish name with 45 typical recipes, plus a 🎤 button to say the ingredients.</li>
+<li>Big videos are over the 4.5 MB upload limit. Fix: send the soundtrack, squeezed to a small mono file, plus six frames.</li>
+</ul>
+<h2>What I'd do differently</h2>
+<p>Plan the data shape for user accounts from day one, instead of adding sync later. And test the reader on twenty real captions before writing it, not after.</p>
+<div class="nextprev"><a href="index.html">← All projects</a><a href="../index.html#notes">The notes →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>
