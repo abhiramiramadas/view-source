@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,16 +21,21 @@
 <p class="one">GitHub can run your scripts for free on its own computers, triggered by a push, a button or a schedule.</p>
 <h2>Think of it like</h2>
 <p class="like">An alarm clock with hands. At the time you set, it doesn&#x27;t just ring: it gets up and does the job.</p>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="A cron line is a clock in UTC; the workflow runs your steps when it rings"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><line x1="24" y1="70" x2="736" y2="70"/><line x1="24" y1="64" x2="24" y2="76"/><line x1="54" y1="64" x2="54" y2="76"/><line x1="83" y1="64" x2="83" y2="76"/><line x1="113" y1="64" x2="113" y2="76"/><line x1="143" y1="64" x2="143" y2="76"/><line x1="172" y1="64" x2="172" y2="76"/><line x1="202" y1="64" x2="202" y2="76"/><line x1="232" y1="64" x2="232" y2="76"/><line x1="261" y1="64" x2="261" y2="76"/><line x1="291" y1="64" x2="291" y2="76"/><line x1="321" y1="64" x2="321" y2="76"/><line x1="350" y1="64" x2="350" y2="76"/><line x1="380" y1="64" x2="380" y2="76"/><line x1="410" y1="64" x2="410" y2="76"/><line x1="439" y1="64" x2="439" y2="76"/><line x1="469" y1="64" x2="469" y2="76"/><line x1="499" y1="64" x2="499" y2="76"/><line x1="528" y1="64" x2="528" y2="76"/><line x1="558" y1="64" x2="558" y2="76"/><line x1="588" y1="64" x2="588" y2="76"/><line x1="617" y1="64" x2="617" y2="76"/><line x1="647" y1="64" x2="647" y2="76"/><line x1="677" y1="64" x2="677" y2="76"/><line x1="706" y1="64" x2="706" y2="76"/><line x1="736" y1="64" x2="736" y2="76"/><text x="24" y="52" text-anchor="start" class="sub">00:00 UTC</text><text x="736" y="52" text-anchor="end" class="sub">24:00</text><circle cx="45" cy="70" r="6" class="acc"/><text x="54" y="96" text-anchor="start" class="acc">00:43 UTC = 06:13 in India (UTC + 5:30)</text><rect x="24" y="140" width="136" height="60" rx="2" class="acc"/><text x="92" y="164" text-anchor="middle" class="b">cron fires</text><text x="92" y="181" text-anchor="middle" class="sub">43 0 * * *</text><path d="M164 170 L212 170" marker-end="url(#ah)"/><rect x="216" y="140" width="136" height="60" rx="2" class=""/><text x="284" y="164" text-anchor="middle" class="b">GitHub runner</text><text x="284" y="181" text-anchor="middle" class="sub">fresh Linux machine</text><path d="M356 170 L404 170" marker-end="url(#ah)"/><rect x="408" y="140" width="136" height="60" rx="2" class=""/><text x="476" y="164" text-anchor="middle" class="b">your steps</text><text x="476" y="181" text-anchor="middle" class="sub">install, run script</text><path d="M548 170 L596 170" marker-end="url(#ah)"/><rect x="600" y="140" width="136" height="60" rx="2" class=""/><text x="668" y="164" text-anchor="middle" class="b">commit + Pages</text><text x="668" y="181" text-anchor="middle" class="sub">edition goes live</text></svg><figcaption>A cron line is a clock in UTC; the workflow runs your steps when it rings</figcaption></figure>
 <h2>How it works</h2>
 <p>A <b>workflow</b> is a YAML file in <code>.github/workflows/</code>. It says when to run (<code>on:</code>), then a list of <b>steps</b>: check out the code, install Python, run a script, commit the result.</p>
 <p><b>Cron</b> is the schedule format: five fields for minute, hour, day of month, month, day of week, always in UTC. <code>43 0 * * *</code> means 00:43 UTC every day, which is 6:13 in India.</p>
 <p><code>workflow_dispatch</code> adds a "Run workflow" button for running it by hand.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Write a .github/workflows/daily.yml file with on: schedule: - cron: &quot;43 0 * * *&quot;.</li><li>List the steps: check out the code, install Python, run your script.</li><li>At the time, GitHub starts a fresh machine and runs the steps in order.</li><li>Commit the results back and deploy them, or just let the script send its output somewhere.</li></ol>
 <h2>Try it</h2>
 <pre><code>on:
   schedule:
     - cron: "30 1 * * *"   # 7:00 India time
   workflow_dispatch:</code></pre>
 <p>Work out the cron line for 9:30 pm India time (India is UTC + 5:30). Check your answer at crontab.guru.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Writing the time in Indian time: cron here is always UTC.</li><li>Expecting it on the dot: GitHub can start scheduled runs late, or skip them when busy.</li><li>Forgetting write permission (contents: write) when the workflow needs to commit.</li></ul>
 <h2>Where I used it</h2>
 <p><a href="https://github.com/abhiramiramadas/the-margins">The Margins</a> builds a newspaper every morning. <a href="https://github.com/abhiramiramadas/railway">Railway</a> rebuilds 57,000 level crossings from OpenStreetMap every month. daily-logs commits once a day.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/the-margins.html">The Margins</a><a href="../projects/railway.html">Rail Gate Predictor</a><a href="../projects/newspaper.html">The Daily Abby</a><a href="../projects/pricehistory.html">Pricehistory</a><a href="../projects/depscope.html">depscope</a></div>

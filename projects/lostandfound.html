@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,7 +21,7 @@
 <p class="one">A community lost-and-found board: post a photo, find matches, mark it returned. No app, no sign-up.</p>
 <dl class="meta"><dt>Built with</dt><dd>HTML, CSS, JS · Firebase Firestore · security rules</dd><dt>Live</dt><dd><a href="https://lostandfound-five-beta.vercel.app">lostandfound-five-beta.vercel.app ↗</a></dd><dt>Code</dt><dd><a href="https://github.com/abhiramiramadas/LostandFound">github.com/abhiramiramadas/LostandFound ↗</a></dd></dl>
 <div class="learned"><div class="label">One thing I learned</div><h3>You can let people edit their own post without accounts</h3><p>Without sign-up, how do you stop strangers marking someone else's item as returned? When you post, the app saves a random secret owner token in your browser and in a private place in the database (<code>items/{id}/private/owner</code>). The <a href="../lessons/security-rules.html">security rules</a> only allow "mark returned" from someone holding the matching token. I also learned to review a contributor's pull request properly: it had a small bug (an undefined variable) I fixed before merging.</p></div>
-<div class="label" style="margin-top:26px">Notes for this project</div><div class="chips"><a href="../lessons/security-rules.html">Firebase and security rules</a><a href="../lessons/localstorage.html">localStorage</a></div>
+<div class="label" style="margin-top:26px">Notes for this project</div><div class="chips"><a href="../lessons/security-rules.html">Firebase and security rules</a><a href="../lessons/localstorage.html">localStorage</a><a href="../lessons/git-and-commits.html">Git, commits and pull requests</a></div>
 
 <div class="nextprev"><a href="index.html">← All projects</a><a href="../index.html#notes">The notes →</a></div>
 </article>

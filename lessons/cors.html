@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,12 +21,17 @@
 <p class="one">A browser rule that stops a page on one site from reading answers from another site, unless that site allows it.</p>
 <h2>Think of it like</h2>
 <p class="like">A building&#x27;s security desk. You can walk up to any office, but you only get in if that office has put your name on the list.</p>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="The browser checks the other site&#x27;s permission before letting your page read the reply"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="40" width="200" height="60" rx="2" class=""/><text x="124" y="64" text-anchor="middle" class="b">Kadala page</text><text x="124" y="81" text-anchor="middle" class="sub">abhiramiramadas.github.io</text><rect x="536" y="40" width="200" height="60" rx="2" class=""/><text x="636" y="64" text-anchor="middle" class="b">instagram.com</text><text x="636" y="81" text-anchor="middle" class="sub">no permission given</text><path d="M228 70 L532 70" marker-end="url(#ah)"/><text x="380" y="62" text-anchor="middle" class="lbl">fetch(reel)</text><text x="380" y="104" text-anchor="middle" class="acc">✕ browser blocks the answer</text><rect x="24" y="150" width="200" height="60" rx="2" class=""/><text x="124" y="174" text-anchor="middle" class="b">Kadala page</text><text x="124" y="191" text-anchor="middle" class="sub">abhiramiramadas.github.io</text><rect x="536" y="150" width="200" height="60" rx="2" class="acc"/><text x="636" y="174" text-anchor="middle" class="b">kadala-api</text><text x="636" y="191" text-anchor="middle" class="sub">Allow-Origin: github.io</text><path d="M228 180 L532 180" marker-end="url(#ah)"/><text x="380" y="172" text-anchor="middle" class="lbl">fetch(recipe)</text><text x="380" y="214" text-anchor="middle" class="lbl">✓ allowed, the server named this site</text></svg><figcaption>The browser checks the other site&#x27;s permission before letting your page read the reply</figcaption></figure>
 <h2>How it works</h2>
 <p>CORS stands for Cross-Origin Resource Sharing. An <b>origin</b> is a site's address: <code>https://abhiramiramadas.github.io</code> is one origin, <code>https://www.instagram.com</code> another.</p>
 <p>Without this rule, any page you visit could quietly read your email or bank pages in the background using your logins. So the browser blocks it by default.</p>
 <p>A server can allow certain origins by sending a header: <code>Access-Control-Allow-Origin: https://abhiramiramadas.github.io</code>. Servers you don't control won't do that for you, which is why some features need a <a href="serverless-functions.html">function</a> in the middle.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Your page (on one origin) asks another origin for data.</li><li>The browser sends the request, sometimes after a quick &quot;may I?&quot; check (a preflight).</li><li>The other server answers with headers. If one says Access-Control-Allow-Origin: your site, the browser hands over the reply.</li><li>If not, your code gets a CORS error and can&#x27;t read it.</li></ol>
 <h2>Try it</h2>
 <p>On any site, open the console and run <code>fetch("https://www.instagram.com")</code>. You'll see a red CORS error. Your browser is protecting you.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Thinking CORS is a server firewall: it&#x27;s the browser protecting the visitor. Scripts outside a browser aren&#x27;t affected.</li><li>Setting Allow-Origin to * on something that needs sign-in.</li><li>Trying to &quot;fix&quot; CORS from the page: only the other server (or your own function in between) can.</li></ul>
 <h2>Where I used it</h2>
 <p>It's why <a href="https://github.com/abhiramiramadas/kadala">Kadala</a> can't read an Instagram reel from its link, and why <code>api/extract.js</code> names Kadala's site in its CORS header so only Kadala can use it.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/kadala.html">Kadala</a></div>

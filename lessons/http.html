@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,12 +21,17 @@
 <p class="one">The way a browser or program asks a server for something, and the numbered answer it gets back.</p>
 <h2>Think of it like</h2>
 <p class="like">Ordering at a counter. You say what you want (the request); they hand it over, or say &quot;sold out&quot; or &quot;staff only&quot; (the status).</p>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="A request, a response, and the codes you&#x27;ll meet most"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="40" width="220" height="64" rx="2" class=""/><text x="134" y="66" text-anchor="middle" class="b">Browser</text><text x="134" y="83" text-anchor="middle" class="sub">opens /kadala/</text><rect x="516" y="40" width="220" height="64" rx="2" class="acc"/><text x="626" y="66" text-anchor="middle" class="b">Server</text><text x="626" y="83" text-anchor="middle" class="sub">GitHub Pages</text><path d="M248 62 L512 62" marker-end="url(#ah)"/><text x="380" y="54" text-anchor="middle" class="lbl">GET /kadala/</text><path d="M512 86 L248 86" marker-end="url(#ah)"/><text x="380" y="102" text-anchor="middle" class="lbl">200 OK + the HTML</text><rect x="24" y="150" width="130" height="58" rx="2" class=""/><text x="89" y="173" text-anchor="middle" class="b">200</text><text x="89" y="190" text-anchor="middle" class="sub">here you go</text><rect x="170" y="150" width="130" height="58" rx="2" class=""/><text x="235" y="173" text-anchor="middle" class="b">401</text><text x="235" y="190" text-anchor="middle" class="sub">sign in first</text><rect x="316" y="150" width="130" height="58" rx="2" class=""/><text x="381" y="173" text-anchor="middle" class="b">404</text><text x="381" y="190" text-anchor="middle" class="sub">not found</text><rect x="462" y="150" width="130" height="58" rx="2" class=""/><text x="527" y="173" text-anchor="middle" class="b">429</text><text x="527" y="190" text-anchor="middle" class="sub">slow down</text><rect x="608" y="150" width="130" height="58" rx="2" class=""/><text x="673" y="173" text-anchor="middle" class="b">500</text><text x="673" y="190" text-anchor="middle" class="sub">server broke</text><text x="380" y="236" text-anchor="middle" class="sub">Every request gets exactly one status code back.</text></svg><figcaption>A request, a response, and the codes you&#x27;ll meet most</figcaption></figure>
 <h2>How it works</h2>
 <p>Each request has a <b>method</b>. <code>GET</code> asks for something, like opening a page. <code>POST</code> sends something, like submitting a form.</p>
 <p>The server answers with a <b>status code</b>:</p>
 <ul><li><b>200</b> OK, here it is</li><li><b>301/302</b> it moved, go here instead</li><li><b>400</b> your request doesn't make sense</li><li><b>401</b> sign in first</li><li><b>403</b> you're not allowed</li><li><b>404</b> not found</li><li><b>405</b> wrong method (a GET where a POST was needed)</li><li><b>429</b> too many requests, slow down</li><li><b>500s</b> the server broke</li></ul>
+<h2>Step by step</h2>
+<ol class="steps"><li>You type an address or the page calls fetch(). That&#x27;s a request: a method (GET or POST), an address and some headers.</li><li>The server works out an answer.</li><li>It replies with a status code, headers (like the content type) and a body (HTML, JSON, an image).</li><li>The browser or your code decides what to do based on the code: show it, ask to sign in, or show an error.</li></ol>
 <h2>Try it</h2>
 <p>Open DevTools (F12), go to the <b>Network</b> tab and reload any page. Every line is one HTTP request. Click one and find its method and status code.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Only checking whether something came back, not the status code: an error page is still a response.</li><li>Using GET to change things (GETs can be repeated by browsers and link previews).</li><li>Ignoring 429: retrying instantly makes the block longer.</li></ul>
 <h2>Where I used it</h2>
 <p>Kadala's recipe reader answers 405 to a GET, 401 when you're not signed in, and 429 after 20 reads in an hour. Seeing which code comes back tells you exactly what went wrong.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/radar.html">radar</a><a href="../projects/upstream.html">UPSTREAM</a></div>

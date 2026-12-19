@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telling people from bots: View Source</title>
+<meta name="description" content="Lots of website visits come from programs, not people; you can tell many of them apart by what they do and how they do it.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="31" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">The web · used in radar · note 27</div>
+<h1>Telling people from bots</h1>
+<p class="one">Lots of website visits come from programs, not people; you can tell many of them apart by what they do and how they do it.</p>
+<h2>Think of it like</h2>
+<p class="like">Telling a real customer from a mannequin. Both stand in the shop, but only one looks around, picks things up and wanders.</p>
+<figure class="fig"><svg viewBox="0 0 760 240" role="img" aria-label="How radar decides who&#x27;s a person"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="30" width="200" height="60" rx="2" class=""/><text x="124" y="54" text-anchor="middle" class="b">Visitor acts</text><text x="124" y="71" text-anchor="middle" class="sub">first move, tap, key</text><path d="M228 60 L296 60" marker-end="url(#ah)"/><text x="262" y="52" text-anchor="middle" class="lbl">watch 1.5 s</text><rect x="300" y="30" width="180" height="60" rx="2" class=""/><text x="390" y="54" text-anchor="middle" class="b">Signals</text><text x="390" y="71" text-anchor="middle" class="sub">path, speed, tz…</text><path d="M484 50 L550 30" marker-end="url(#ah)"/><path d="M484 60 L550 100" marker-end="url(#ah)"/><path d="M484 70 L550 170" marker-end="url(#ah)"/><rect x="554" y="10" width="182" height="44" rx="2" class=""/><text x="645" y="26" text-anchor="middle" class="b">human</text><text x="645" y="43" text-anchor="middle" class="sub">wobbly mouse, a tap</text><rect x="554" y="78" width="182" height="44" rx="2" class=""/><text x="645" y="94" text-anchor="middle" class="b">could be a bot</text><text x="645" y="111" text-anchor="middle" class="sub">one weak sign</text><rect x="554" y="146" width="182" height="44" rx="2" class="acc"/><text x="645" y="162" text-anchor="middle" class="b">bot</text><text x="645" y="179" text-anchor="middle" class="sub">strong sign / 2 weak</text><text x="380" y="224" text-anchor="middle" class="sub">Bots are listed but never counted or pinged</text></svg><figcaption>How radar decides who&#x27;s a person</figcaption></figure>
+<h2>How it works</h2>
+<p>Crawlers, link previews and uptime checkers load pages all day. Many announce themselves in their user agent ("bot", "crawler"); radar drops those immediately.</p>
+<p>For the rest, radar waits until the visitor does something and watches about 1.5 seconds: a real mouse leaves a wobbly path of many points; a real tap comes from a touch screen; events made by a script are flagged by the browser as untrusted; acting within a split second of loading is robot-fast; automated browsers set <code>navigator.webdriver</code>; and a browser clock on a different continent from the IP address suggests a VPN or a cloud server.</p>
+<p>Strong signs mean <b>bot</b>; one weak sign means <b>could be a bot</b>. Bots are shown but never counted.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Ignore visitors that never interact at all.</li><li>When they act, record what they did for a moment: moves, taps, keys, timing.</li><li>Check for strong signs (automation flags, faked events) and weak signs (only scrolling, straight lines, time zone mismatch).</li><li>Label the visit and decide whether to count it.</li></ol>
+<h2>Try it</h2>
+<p>Open your browser console on any site and type <code>navigator.webdriver</code>. In your normal browser it's false; automated test browsers say true.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Treating any single signal as proof: people use VPNs and keyboards too.</li><li>Blocking instead of labelling, which can hide real visitors.</li><li>Collecting more about people than you need to answer &quot;person or bot?&quot;.</li></ul>
+<h2>Where I used it</h2>
+<p>radar labels every visit to my sites as human, could be a bot, or bot, with the reasons, and only pings my phone for people.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/radar.html">radar</a></div>
+<div class="nextprev"><a href="ai-agents.html">← AI agents and tool use</a><a href="email-and-imap.html">Reading email with IMAP →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

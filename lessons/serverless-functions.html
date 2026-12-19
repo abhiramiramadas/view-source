@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,16 +21,21 @@
 <p class="one">One small file of code that runs on someone else&#x27;s computer only when its web address is called.</p>
 <h2>Think of it like</h2>
 <p class="like">Calling a plumber instead of hiring one full-time. Nobody sits around waiting; someone shows up when you ring, does the job and leaves.</p>
+<figure class="fig"><svg viewBox="0 0 760 210" role="img" aria-label="A serverless function stands between the page and a secret"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="70" width="180" height="64" rx="2" class=""/><text x="114" y="96" text-anchor="middle" class="b">Kadala page</text><text x="114" y="113" text-anchor="middle" class="sub">your browser</text><rect x="290" y="70" width="180" height="64" rx="2" class="acc"/><text x="380" y="96" text-anchor="middle" class="b">api/extract.js</text><text x="380" y="113" text-anchor="middle" class="sub">holds the secret key</text><rect x="556" y="70" width="180" height="64" rx="2" class=""/><text x="646" y="96" text-anchor="middle" class="b">Gemini API</text><text x="646" y="113" text-anchor="middle" class="sub">watches the video</text><path d="M208 92 L286 92" marker-end="url(#ah)"/><text x="247" y="84" text-anchor="middle" class="lbl">link + token</text><path d="M286 116 L208 116" marker-end="url(#ah)"/><text x="247" y="132" text-anchor="middle" class="lbl">recipe</text><path d="M474 92 L552 92" marker-end="url(#ah)"/><text x="513" y="84" text-anchor="middle" class="lbl">video + key</text><path d="M552 116 L474 116" marker-end="url(#ah)"/><text x="513" y="132" text-anchor="middle" class="lbl">answer</text><text x="380" y="40" text-anchor="middle" class="sub">starts when called, stops after (Vercel runs it)</text><text x="380" y="180" text-anchor="middle" class="sub">The browser only ever talks to the function, never sees the key.</text></svg><figcaption>A serverless function stands between the page and a secret</figcaption></figure>
 <h2>How it works</h2>
 <p>Your browser code is public: anyone can read it. When a feature needs a secret, or needs to reach a site the browser can't (see <a href="cors.html">CORS</a>), you put that part on a server.</p>
 <p>Serverless means you don't run the server yourself. On Vercel, a file at <code>api/extract.js</code> becomes the address <code>/api/extract</code>. Vercel starts it when a request arrives and stops it afterwards. It's free for small projects.</p>
 <p>The function can read secrets from <a href="api-keys-and-secrets.html">environment variables</a>, call other APIs, and send back only what the page needs.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>You write one file in an api/ folder, exporting a handler(req, res).</li><li>Vercel turns it into an address: /api/extract.</li><li>A request arrives; Vercel starts the function, it reads secrets from environment variables and does the work.</li><li>It sends back an answer (often JSON) and shuts down. You only pay (or use free quota) while it runs.</li></ol>
 <h2>Try it</h2>
 <pre><code>// api/hello.js on Vercel
 export default function handler(req, res) {
   res.status(200).json({ today: new Date().toDateString() });
 }</code></pre>
 <p>Add that file to any repo connected to Vercel, push, and open <code>your-site.vercel.app/api/hello</code>.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Leaving it open to everyone: Kadala&#x27;s checks you&#x27;re signed in and limits 20 reads an hour.</li><li>Forgetting the time limit: functions get stopped after a set number of seconds.</li><li>Sending secrets back in error messages (what happened with RailRadar).</li></ul>
 <h2>Where I used it</h2>
 <p><a href="https://github.com/abhiramiramadas/kadala">Kadala</a>'s recipe reader checks you're signed in, then asks Gemini to watch a video, without the browser ever seeing the Gemini key. <a href="https://github.com/abhiramiramadas/railway">Railway</a>'s <code>/api/board</code> fetches train data with a hidden RailRadar key.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/kadala.html">Kadala</a><a href="../projects/railway.html">Rail Gate Predictor</a><a href="../projects/radar.html">radar</a><a href="../projects/minibot.html">MiniBot</a></div>

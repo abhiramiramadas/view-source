@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,16 +21,21 @@
 <p class="one">A Progressive Web App is a website that can be installed like an app; a service worker is the background script that makes it work offline.</p>
 <h2>Think of it like</h2>
 <p class="like">A take-away menu stuck to your fridge. It&#x27;s from the restaurant, but it&#x27;s right there even when you&#x27;re offline.</p>
+<figure class="fig"><svg viewBox="0 0 760 220" role="img" aria-label="A service worker sits between the page and the internet"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="60" width="170" height="64" rx="2" class=""/><text x="109" y="96" text-anchor="middle" class="b">Kadala page</text><rect x="296" y="60" width="170" height="64" rx="2" class="acc"/><text x="381" y="86" text-anchor="middle" class="b">Service worker</text><text x="381" y="103" text-anchor="middle" class="sub">sw.js</text><rect x="566" y="30" width="170" height="56" rx="2" class=""/><text x="651" y="52" text-anchor="middle" class="b">Internet</text><text x="651" y="69" text-anchor="middle" class="sub">newest files</text><rect x="566" y="120" width="170" height="56" rx="2" class=""/><text x="651" y="142" text-anchor="middle" class="b">Cache</text><text x="651" y="159" text-anchor="middle" class="sub">saved copies</text><path d="M198 92 L292 92" marker-end="url(#ah)"/><text x="245" y="84" text-anchor="middle" class="lbl">request</text><path d="M470 76 L562 60" marker-end="url(#ah)"/><text x="516" y="60" text-anchor="middle" class="lbl">try first</text><path d="M470 108 L562 146" marker-end="url(#ah)"/><text x="516" y="143" text-anchor="middle" class="lbl">if offline</text><text x="380" y="206" text-anchor="middle" class="sub">manifest.webmanifest adds the name, icon and share menu entry</text></svg><figcaption>A service worker sits between the page and the internet</figcaption></figure>
 <h2>How it works</h2>
 <p>A <b>web app manifest</b> (<code>manifest.webmanifest</code>) gives the site a name, icon and colours, so phones offer "Add to Home screen" and open it full-screen like an app.</p>
 <p>It can also declare a <b>share target</b>, which puts the site in your phone's Share menu. Kadala uses that so you can share a reel straight to it.</p>
 <p>A <b>service worker</b> (<code>sw.js</code>) sits between the page and the internet. It can save copies of files and serve them when there's no connection.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Add a manifest.webmanifest with the name, colours and icon, and link it from index.html.</li><li>Register a service worker: navigator.serviceWorker.register(&quot;sw.js&quot;).</li><li>In sw.js, answer each request: try the network, save a copy, fall back to the copy offline.</li><li>On a phone, &quot;Add to Home screen&quot; now installs it like an app.</li></ol>
 <h2>Try it</h2>
 <p>Open Kadala on your phone in Chrome, tap the ⋮ menu and choose "Add to Home screen". Then turn on airplane mode and open it.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Caching too hard and serving old versions forever: prefer network first for pages.</li><li>Testing on http: service workers need https (or localhost).</li><li>Forgetting that the share target only appears after the app is installed.</li></ul>
 <h2>Where I used it</h2>
 <p><a href="https://github.com/abhiramiramadas/kadala">Kadala</a> has a manifest, a share target and a network-first service worker: it always tries for the newest version, and falls back to the saved copy offline.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/kadala.html">Kadala</a><a href="../projects/say-something.html">Speakeasy</a><a href="../projects/droplet.html">Droplet</a></div>
-<div class="nextprev"><a href="prompts-and-llms.html">← LLMs and prompts</a><a href="rss-feed.html">RSS feed →</a></div>
+<div class="nextprev"><a href="prompts-and-llms.html">← LLMs and prompts</a><a href="git-and-commits.html">Git, commits and pull requests →</a></div>
 </article>
 <footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
 </body>

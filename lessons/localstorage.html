@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,12 +21,17 @@
 <p class="one">A small storage box inside the browser where a website can keep data between visits.</p>
 <h2>Think of it like</h2>
 <p class="like">A locker at the gym. It&#x27;s yours, it&#x27;s there when you come back, but only at that gym, and it&#x27;s emptied if the gym clears the lockers.</p>
+<figure class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="Each site gets its own little storage box inside the browser"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="24" width="712" height="150" class="soft"/><text x="44" y="46" text-anchor="start" class="sub">your browser</text><rect x="48" y="60" width="300" height="96" rx="2" class="acc"/><text x="198" y="94" text-anchor="middle" class="b">abhiramiramadas.github.io</text><text x="198" y="111" text-anchor="middle" class="sub">kadala.v1 · planner2027.v1</text><text x="198" y="126" text-anchor="middle" class="sub">radar_me · radar_vid</text><rect x="412" y="60" width="300" height="96" rx="2" class=""/><text x="562" y="94" text-anchor="middle" class="b">some-other-site.com</text><text x="562" y="111" text-anchor="middle" class="sub">its own box</text><text x="562" y="126" text-anchor="middle" class="sub">can&#x27;t see yours</text><text x="380" y="204" text-anchor="middle" class="sub">setItem(name, text) saves · getItem(name) reads · clearing site data empties it</text></svg><figcaption>Each site gets its own little storage box inside the browser</figcaption></figure>
 <h2>How it works</h2>
 <p>Every site gets its own localStorage, a few megabytes of text stored as name–value pairs. It survives refreshing and closing the browser.</p>
 <p>It only stores text, so you save data as <a href="json.html">JSON</a>: <code>localStorage.setItem("kadala.v1", JSON.stringify(state))</code>, and read it with <code>JSON.parse(localStorage.getItem("kadala.v1"))</code>.</p>
 <p>The catch: it lives in one browser on one device. Clear your browser data or switch phones and it's gone. For data that follows you, you need an account and a database.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Turn your data into text: JSON.stringify(state).</li><li>Save it: localStorage.setItem(&quot;kadala.v1&quot;, text).</li><li>Next visit, read it back: JSON.parse(localStorage.getItem(&quot;kadala.v1&quot;)).</li><li>Offer a backup (download a file) or an account, because the box disappears with cleared browser data.</li></ol>
 <h2>Try it</h2>
 <p>Open the 2027 planner, press F12 → Application → Local Storage, and find your saved data. Change a value, reload, and watch the page change.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Storing passwords or secrets there: any script on the page can read it.</li><li>Forgetting it&#x27;s per browser: your phone and laptop have different boxes.</li><li>Not wrapping reads in try/catch: private browsing modes can refuse.</li></ul>
 <h2>Where I used it</h2>
 <p><a href="https://github.com/abhiramiramadas/planner-2027">planner-2027</a> keeps everything in localStorage and has backup/restore to a file. <a href="https://github.com/abhiramiramadas/kadala">Kadala</a> saves there first, then syncs to Firebase when you're signed in.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/lostandfound.html">LostandFound</a><a href="../projects/planner-2027.html">2027 Planner</a><a href="../projects/radar.html">radar</a><a href="../projects/say-something.html">Speakeasy</a><a href="../projects/observations.html">observations</a><a href="../projects/droplet.html">Droplet</a></div>

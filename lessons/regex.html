@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,14 +21,19 @@
 <p class="one">A tiny pattern language for finding pieces of text, like &quot;a number followed by g or grams&quot;.</p>
 <h2>Think of it like</h2>
 <p class="like">Ctrl+F with superpowers. Instead of one exact word, you describe the shape of what you&#x27;re looking for.</p>
+<figure class="fig"><svg viewBox="0 0 760 210" role="img" aria-label="A regex describes the shape of text, then finds every match"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><text x="24" y="50" text-anchor="start" class="big">Add 200g chicken and 2 tbsp oil</text><rect x="96" y="22" width="78" height="38" class="acc"/><rect x="404" y="22" width="124" height="38" class="acc"/><rect x="24" y="110" width="200" height="60" rx="2" class=""/><text x="124" y="134" text-anchor="middle" class="b">\d+</text><text x="124" y="151" text-anchor="middle" class="sub">one or more digits</text><path d="M228 140 L276 140" marker-end="url(#ah)"/><rect x="280" y="110" width="200" height="60" rx="2" class=""/><text x="380" y="134" text-anchor="middle" class="b">\s*</text><text x="380" y="151" text-anchor="middle" class="sub">any spaces</text><path d="M484 140 L532 140" marker-end="url(#ah)"/><rect x="536" y="110" width="200" height="60" rx="2" class=""/><text x="636" y="134" text-anchor="middle" class="b">(g|tbsp)</text><text x="636" y="151" text-anchor="middle" class="sub">one of these units</text><text x="380" y="196" text-anchor="middle" class="sub">together: \d+\s*(g|tbsp)  finds  200g  and  2 tbsp</text></svg><figcaption>A regex describes the shape of text, then finds every match</figcaption></figure>
 <h2>How it works</h2>
 <p>A few building blocks go a long way: <code>\d</code> any digit, <code>+</code> one or more, <code>\s*</code> any spaces, <code>(g|gm|grams)</code> one of these, <code>?</code> optional.</p>
 <p>So <code>\d+\s*(g|gm|grams)</code> matches "200g", "200 g" and "200 grams".</p>
 <p>Regex is powerful and hard to read, so keep patterns small and test them.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Break what you want into parts: a number, maybe a space, a unit.</li><li>Write each part: \d+ for digits, \s* for optional spaces, (g|tbsp|cup) for a choice.</li><li>Add the g flag to find every match, not just the first.</li><li>Test it on real examples (regex101.com shows each part highlighted).</li></ol>
 <h2>Try it</h2>
 <pre><code>"Add 200g chicken and 2 tbsp oil".match(/\d+\s*(g|tbsp)/g)
 // → ["200g", "2 tbsp"]</code></pre>
 <p>Paste that into your browser console. Then change it to also find "cup".</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Forgetting that . means &quot;any character&quot;: write \. for a real dot.</li><li>Making one huge pattern no one can read: several small ones are fine.</li><li>Not testing edge cases like &quot;1½ cups&quot; or &quot;2-3 cloves&quot;.</li></ul>
 <h2>Where I used it</h2>
 <p><a href="https://github.com/abhiramiramadas/kadala">Kadala</a>'s <code>reel.js</code> uses regex to find amounts in a pasted caption. The Margins' <code>inbox.py</code> uses one to find each post's link inside a Substack email.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/kadala.html">Kadala</a></div>

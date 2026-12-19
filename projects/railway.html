@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,7 +21,7 @@
 <p class="one">Guesses when a railway level-crossing gate will close, for any of 57,000 crossings in India, with pins, reports and reminders.</p>
 <dl class="meta"><dt>Built with</dt><dd>HTML, JS · Vercel functions · RailRadar API · OpenStreetMap · GitHub Actions · ntfy</dd><dt>Live</dt><dd><a href="https://railway-topaz.vercel.app">railway-topaz.vercel.app ↗</a></dd><dt>Code</dt><dd><a href="https://github.com/abhiramiramadas/railway">github.com/abhiramiramadas/railway ↗</a> (private)</dd></dl>
 <div class="learned"><div class="label">One thing I learned</div><h3>Don&#x27;t ask a slow server the same question a thousand times: answer it once and save the file</h3><p>I first looked up crossings live from OpenStreetMap's Overpass servers, which were slow and often failed (502, 504). The fix was to stop asking live. A monthly GitHub Action downloads the data once and cuts it into small tile files, so the site just loads a static file for the area you're looking at. Faster, free and it never times out.</p></div>
-<div class="label" style="margin-top:26px">Notes for this project</div><div class="chips"><a href="../lessons/api.html">API</a><a href="../lessons/api-keys-and-secrets.html">API keys and secrets</a><a href="../lessons/serverless-functions.html">Serverless function</a><a href="../lessons/github-actions-and-cron.html">GitHub Actions and cron</a></div>
+<div class="label" style="margin-top:26px">Notes for this project</div><div class="chips"><a href="../lessons/api.html">API</a><a href="../lessons/api-keys-and-secrets.html">API keys and secrets</a><a href="../lessons/serverless-functions.html">Serverless function</a><a href="../lessons/github-actions-and-cron.html">GitHub Actions and cron</a><a href="../lessons/push-notifications.html">Push notifications: ntfy and Telegram</a></div>
 <div class="label" style="margin-top:50px;color:var(--accent)">Build story</div><h2>The idea</h2>
 <p>The Melaranoor level crossing near home closes for trains, and you can sit there for ages. Apps like GateTrack exist, but I wanted a simple website: pick a crossing, see when the gate is likely to close next.</p>
 <h2>How it works</h2>

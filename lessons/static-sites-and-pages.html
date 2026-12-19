@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,13 +21,18 @@
 <p class="one">A static site is just files (HTML, CSS, JS, images) with no server code; GitHub Pages puts them online for free.</p>
 <h2>Think of it like</h2>
 <p class="like">A printed poster versus a shop assistant. A poster shows everyone the same thing and costs nothing to keep up.</p>
+<figure class="fig"><svg viewBox="0 0 760 240" role="img" aria-label="A static site just hands over files; a server site builds each page"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><text x="24" y="34" text-anchor="start" class="lbl">STATIC SITE</text><rect x="24" y="46" width="200" height="56" rx="2" class=""/><text x="124" y="78" text-anchor="middle" class="b">Browser</text><rect x="536" y="46" width="200" height="56" rx="2" class="acc"/><text x="636" y="68" text-anchor="middle" class="b">GitHub Pages</text><text x="636" y="85" text-anchor="middle" class="sub">just files</text><path d="M532 74 L228 74" marker-end="url(#ah)"/><text x="380" y="66" text-anchor="middle" class="lbl">index.html, app.js, style.css</text><text x="24" y="144" text-anchor="start" class="lbl">SITE WITH A SERVER</text><rect x="24" y="156" width="180" height="56" rx="2" class=""/><text x="114" y="188" text-anchor="middle" class="b">Browser</text><rect x="290" y="156" width="180" height="56" rx="2" class=""/><text x="380" y="178" text-anchor="middle" class="b">Server</text><text x="380" y="195" text-anchor="middle" class="sub">runs code</text><rect x="556" y="156" width="180" height="56" rx="2" class=""/><text x="646" y="188" text-anchor="middle" class="b">Database</text><path d="M466 184 L208 184" marker-end="url(#ah)"/><text x="337" y="176" text-anchor="middle" class="lbl">page built per visit</text><path d="M552 184 L474 184" marker-end="url(#ah)"/></svg><figcaption>A static site just hands over files; a server site builds each page</figcaption></figure>
 <h2>How it works</h2>
 <p>When someone opens a static site, the host just sends the files. All the clever parts run in the visitor's browser. That's why it's fast, free and hard to break.</p>
 <p><b>GitHub Pages</b> serves a repo's files at <code>username.github.io/repo-name</code>. You can deploy straight from the main branch, or have a GitHub Action build and upload the files.</p>
 <p>A <b>static site generator</b> is a script that builds those files from data ahead of time. The Margins is one: Python fetches the news, fills HTML templates, and saves finished pages.</p>
 <p>Pages can't run server code. For that you add a <a href="serverless-functions.html">serverless function</a> somewhere like Vercel.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Write your HTML, CSS and JS files (or have a script generate them, like The Margins).</li><li>Push them to a GitHub repo.</li><li>Turn on Pages in Settings → Pages, from the main branch or a GitHub Action.</li><li>Visit username.github.io/repo-name. Every push updates it within a minute or so.</li></ol>
 <h2>Try it</h2>
 <p>This site is a static site. Right-click and choose <b>View Page Source</b>: that's the whole thing, nothing hidden.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Absolute paths like /style.css: on Pages your site lives under /repo-name/, so use relative paths.</li><li>Old files cached in the browser after an update: add ?v=2 to file links (this site does).</li><li>Expecting server code to run: Pages only serves files.</li></ul>
 <h2>Where I used it</h2>
 <p>Kadala, The Margins, planner-2027 and this site are on GitHub Pages. Railway and radar are on Vercel, because they need functions too.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/the-margins.html">The Margins</a><a href="../projects/observatory.html">Pool of Curiosity</a><a href="../projects/certify.html">certify</a><a href="../projects/view-source.html">View Source</a></div>

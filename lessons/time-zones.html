@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time zones and UTC: View Source</title>
+<meta name="description" content="Computers usually keep time in UTC, one world clock, and convert to local time only when showing it to a person.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="22" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Data · used in The Margins, koi portfolio, radar · note 18</div>
+<h1>Time zones and UTC</h1>
+<p class="one">Computers usually keep time in UTC, one world clock, and convert to local time only when showing it to a person.</p>
+<h2>Think of it like</h2>
+<p class="like">Train timetables in railway time. Everyone agrees on one clock, and each station adds its own difference.</p>
+<figure class="fig"><svg viewBox="0 0 760 200" role="img" aria-label="UTC is the shared clock; local times are just labels on it"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><line x1="40" y1="90" x2="720" y2="90"/><text x="40" y="70" text-anchor="start" class="b">UTC 00:43</text><text x="380" y="70" text-anchor="middle" class="acc">India 06:13</text><text x="720" y="70" text-anchor="end" class="b">London 00:43</text><circle cx="40" cy="90" r="6"/><circle cx="380" cy="90" r="6" class="acc"/><circle cx="720" cy="90" r="6"/><text x="210" y="116" text-anchor="middle" class="lbl">+ 5 h 30 m</text><text x="550" y="116" text-anchor="middle" class="lbl">same as UTC in winter</text><text x="380" y="170" text-anchor="middle" class="sub">One moment in time, three local clock faces</text></svg><figcaption>UTC is the shared clock; local times are just labels on it</figcaption></figure>
+<h2>How it works</h2>
+<p><b>UTC</b> is the reference clock. India is UTC + 5:30, all year (no daylight saving).</p>
+<p>GitHub's cron schedules are in UTC, so 6:13 in India is <code>43 0 * * *</code> (00:43 UTC). radar works out "today" in India by adding 5½ hours before cutting off the date.</p>
+<p>The visitor's own time zone is in the browser: <code>Intl.DateTimeFormat().resolvedOptions().timeZone</code> gives "Asia/Kolkata". radar compares it with where the IP address is to spot VPNs and cloud servers.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Store and compare times in UTC (or as a timestamp number).</li><li>Convert to a time zone only when displaying.</li><li>For schedules in UTC, subtract 5:30 from the Indian time you want.</li><li>Use real zone names like Asia/Kolkata, not fixed offsets, for places with daylight saving.</li></ol>
+<h2>Try it</h2>
+<pre><code>new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+new Date().toLocaleString("en-GB", { timeZone: "Europe/London" })</code></pre>
+<p>Paste both lines in your browser console: same moment, two local times.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Writing cron in local time.</li><li>Cutting a UTC date as &quot;today&quot;: at 2 am in India it&#x27;s still yesterday in UTC.</li><li>Using new Date().getDate() on a server whose clock is UTC.</li></ul>
+<h2>Where I used it</h2>
+<p>The Margins' 6:13 schedule, the koi pond switching to night by Trivandrum time (<a href="https://github.com/abhiramiramadas/koiportfolio">koi portfolio</a>), and radar's daily counts and bot check.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/the-margins.html">The Margins</a><a href="../projects/newspaper.html">The Daily Abby</a><a href="../projects/radar.html">radar</a><a href="../projects/koiportfolio.html">Koi portfolio</a></div>
+<div class="nextprev"><a href="web-scraping.html">← Web scraping</a><a href="canvas-and-dithering.html">Canvas and dithering →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

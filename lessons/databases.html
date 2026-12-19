@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Databases: SQLite, Redis and Postgres: View Source</title>
+<meta name="description" content="A database is a program built to store lots of data safely and find any piece of it quickly.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="20" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Backend · used in Pricehistory, UPSTREAM, radar, Still With You · note 16</div>
+<h1>Databases: SQLite, Redis and Postgres</h1>
+<p class="one">A database is a program built to store lots of data safely and find any piece of it quickly.</p>
+<h2>Think of it like</h2>
+<p class="like">A library with a catalogue. You don&#x27;t search every shelf: you ask the catalogue and it points straight to the book.</p>
+<figure class="fig"><svg viewBox="0 0 760 220" role="img" aria-label="Three databases from my projects"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="40" width="228" height="110" rx="2" class=""/><text x="138" y="81" text-anchor="middle" class="b">SQLite</text><text x="138" y="98" text-anchor="middle" class="sub">one file, no server</text><text x="138" y="113" text-anchor="middle" class="sub">Pricehistory, UPSTREAM</text><rect x="266" y="40" width="228" height="110" rx="2" class="acc"/><text x="380" y="81" text-anchor="middle" class="b">Redis</text><text x="380" y="98" text-anchor="middle" class="sub">in memory, very fast</text><text x="380" y="113" text-anchor="middle" class="sub">radar&#x27;s counters</text><rect x="508" y="40" width="228" height="110" rx="2" class=""/><text x="622" y="81" text-anchor="middle" class="b">Postgres</text><text x="622" y="98" text-anchor="middle" class="sub">a server for many users</text><text x="622" y="113" text-anchor="middle" class="sub">Still With You</text><text x="380" y="190" text-anchor="middle" class="sub">Same job (store and find data), different trade-offs</text></svg><figcaption>Three databases from my projects</figcaption></figure>
+<h2>How it works</h2>
+<p><b>SQLite</b> is a whole database in one file, with no server. Pricehistory and UPSTREAM use it: perfect for one program that owns its data.</p>
+<p><b>Redis</b> keeps data in memory, so it's extremely fast, and is great for counters and short lists. radar uses it (through Upstash) to count visitors and keep the latest visits.</p>
+<p><b>Postgres</b> is a full database server for many users at once. Still With You uses it through Supabase, with rules about who can read and write each row.</p>
+<p>Most databases are asked questions in <b>SQL</b>: <code>SELECT price FROM prices WHERE model = 'iPhone 16'</code>.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Decide the shape of the data: a table of prices with columns model, store, price, time.</li><li>Create the table once.</li><li>Insert a row each time something happens.</li><li>Ask questions with SQL (or Redis commands) to get just the rows you need.</li></ol>
+<h2>Try it</h2>
+<pre><code>import sqlite3
+db = sqlite3.connect("prices.db")
+db.execute("CREATE TABLE IF NOT EXISTS prices (model TEXT, price INT)")
+db.execute("INSERT INTO prices VALUES ('iPhone 16', 69900)")
+print(db.execute("SELECT * FROM prices").fetchall())</code></pre>
+<p>Run that in Python. You've just made a database file you can open again later.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Storing everything in one giant JSON file that has to be rewritten every time.</li><li>Putting user input straight into SQL text: use placeholders (?) to avoid SQL injection.</li><li>Using a server database when a single file would do.</li></ul>
+<h2>Where I used it</h2>
+<p><a href="https://github.com/abhiramiramadas/Pricehistory">Pricehistory</a> stores every price check in SQLite. <a href="https://github.com/abhiramiramadas/upstream">UPSTREAM</a> stores posts and topics in SQLite behind its API. radar counts visits in Redis. Still With You keeps its stars in Postgres.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/radar.html">radar</a><a href="../projects/pricehistory.html">Pricehistory</a><a href="../projects/upstream.html">UPSTREAM</a><a href="../projects/underthesamesky.html">Still With You</a></div>
+<div class="nextprev"><a href="git-and-commits.html">← Git, commits and pull requests</a><a href="web-scraping.html">Web scraping →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,9 +21,12 @@
 <p class="one">A plain-text way of writing data that both people and programs can read.</p>
 <h2>Think of it like</h2>
 <p class="like">A form with labelled boxes. Every value has a name next to it, so nobody has to guess what &quot;110&quot; means.</p>
+<figure class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="One food from Kadala, written as JSON"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="24" width="400" height="182" class="soft"/><text x="44" y="54" text-anchor="start" class="">{</text><text x="64" y="80" text-anchor="start" class="">&quot;name&quot;: &quot;Onions&quot;,</text><text x="64" y="104" text-anchor="start" class="">&quot;grams&quot;: 110,</text><text x="64" y="128" text-anchor="start" class="">&quot;inKitchen&quot;: true,</text><text x="64" y="152" text-anchor="start" class="">&quot;aka&quot;: [&quot;savala&quot;, &quot;pyaz&quot;]</text><text x="44" y="178" text-anchor="start" class="">}</text><text x="470" y="80" text-anchor="start" class="lbl">← text: in double quotes</text><text x="470" y="104" text-anchor="start" class="lbl">← number: no quotes</text><text x="470" y="128" text-anchor="start" class="lbl">← true / false</text><text x="470" y="152" text-anchor="start" class="lbl">← a list, in [ ]</text><text x="470" y="54" text-anchor="start" class="lbl">← an object starts with {</text><text x="470" y="190" text-anchor="start" class="sub">every value has a name (key)</text></svg><figcaption>One food from Kadala, written as JSON</figcaption></figure>
 <h2>How it works</h2>
 <p>JSON stands for JavaScript Object Notation. It has only a few pieces: <b>objects</b> in <code>{ }</code> with <code>"name": value</code> pairs, <b>lists</b> in <code>[ ]</code>, text in quotes, numbers, <code>true</code>/<code>false</code> and <code>null</code>.</p>
 <p>Almost every API answers in JSON, and it's the easiest way to save data in a file or in the browser. In JavaScript, <code>JSON.stringify()</code> turns data into text and <code>JSON.parse()</code> turns it back.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Wrap an object in curly braces { }.</li><li>Inside, write &quot;name&quot;: value pairs, separated by commas.</li><li>Text goes in double quotes, numbers and true/false don&#x27;t.</li><li>Lists go in square brackets [ ], and can hold objects too.</li><li>In JavaScript, JSON.stringify(data) makes the text and JSON.parse(text) turns it back.</li></ol>
 <h2>Try it</h2>
 <pre><code>{
   "name": "Onions",
@@ -32,6 +35,8 @@
   "aka": ["savala", "pyaz"]
 }</code></pre>
 <p>Write a small JSON object about your favourite book, then paste it into a JSON checker (search "JSON validator"). Leave out a comma and see the error.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>A comma after the last item: {&quot;a&quot;: 1,} is not valid JSON.</li><li>Single quotes: JSON only accepts &quot;double&quot; quotes.</li><li>Saving numbers as text (&quot;110&quot;) and then wondering why adding them joins them as &quot;110110&quot;.</li></ul>
 <h2>Where I used it</h2>
 <p>Kadala's saved kitchen, the 2027 planner's <code>seed.json</code>, The Margins' <code>preferences.json</code>, and every API answer in these projects.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/planner-2027.html">2027 Planner</a><a href="../projects/upstream.html">UPSTREAM</a><a href="../projects/datasleuth.html">DataSleuth</a><a href="../projects/observatory.html">Pool of Curiosity</a><a href="../projects/portfolionew.html">Windows XP portfolio</a></div>

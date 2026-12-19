@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Push notifications: ntfy and Telegram: View Source</title>
+<meta name="description" content="A push notification is a message a program sends straight to your phone, so you find out the moment something happens.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="25" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Automation · used in radar, Railway, Pricehistory · note 21</div>
+<h1>Push notifications: ntfy and Telegram</h1>
+<p class="one">A push notification is a message a program sends straight to your phone, so you find out the moment something happens.</p>
+<h2>Think of it like</h2>
+<p class="like">A doorbell for your code. Instead of checking every few minutes, the code rings when someone&#x27;s at the door.</p>
+<figure class="fig"><svg viewBox="0 0 760 190" role="img" aria-label="How a notification travels from code to phone"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="56" width="136" height="64" rx="2" class=""/><text x="92" y="82" text-anchor="middle" class="b">Something happens</text><text x="92" y="99" text-anchor="middle" class="sub">new visitor, price drop</text><path d="M164 88 L212 88" marker-end="url(#ah)"/><rect x="216" y="56" width="136" height="64" rx="2" class=""/><text x="284" y="82" text-anchor="middle" class="b">Your code</text><text x="284" y="99" text-anchor="middle" class="sub">POST a message</text><path d="M356 88 L404 88" marker-end="url(#ah)"/><rect x="408" y="56" width="136" height="64" rx="2" class=""/><text x="476" y="82" text-anchor="middle" class="b">ntfy / Telegram</text><text x="476" y="99" text-anchor="middle" class="sub">relays it</text><path d="M548 88 L596 88" marker-end="url(#ah)"/><rect x="600" y="56" width="136" height="64" rx="2" class="acc"/><text x="668" y="82" text-anchor="middle" class="b">Your phone</text><text x="668" y="99" text-anchor="middle" class="sub">buzzes</text><text x="380" y="160" text-anchor="middle" class="sub">No checking, no refreshing: the news comes to you</text></svg><figcaption>How a notification travels from code to phone</figcaption></figure>
+<h2>How it works</h2>
+<p><b>ntfy</b> is free and needs no account: you pick a secret topic name, install the app, subscribe to that topic, and any program can send a message with one HTTP POST to <code>ntfy.sh/your-topic</code>.</p>
+<p><b>Telegram bots</b> work similarly: you create a bot, get a token, and send messages to your chat through Telegram's API.</p>
+<p>Because the topic name or token is all it takes to send (or read) messages, treat it like a password and keep it in a <a href="api-keys-and-secrets.html">secret</a>.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Create a topic (ntfy) or a bot (Telegram) and subscribe on your phone.</li><li>Save the topic or token as a secret where your code runs.</li><li>When the event happens, send one HTTP POST with the message.</li><li>Add a daily cap so a bug can&#x27;t send you a thousand messages.</li></ol>
+<h2>Try it</h2>
+<pre><code>curl -d "Hello from my laptop" ntfy.sh/some-long-random-topic</code></pre>
+<p>Subscribe to that topic in the ntfy app first, then run the line in a terminal.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Using a short, guessable topic name: anyone could read or spam it.</li><li>Notifying on every tiny change: you&#x27;ll start ignoring them.</li><li>No safety limit (radar caps at 200 pings a day).</li></ul>
+<h2>Where I used it</h2>
+<p>radar pings my phone when a real person visits. Railway sends gate reports. <a href="https://github.com/abhiramiramadas/Pricehistory">Pricehistory</a> messages me on Telegram when a price really drops.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/railway.html">Rail Gate Predictor</a><a href="../projects/radar.html">radar</a><a href="../projects/pricehistory.html">Pricehistory</a></div>
+<div class="nextprev"><a href="react-and-build-tools.html">← React, components and build tools</a><a href="cli-and-exit-codes.html">Command-line tools and exit codes →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

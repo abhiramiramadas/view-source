@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,16 +21,21 @@
 <p class="one">Firebase is a ready-made login and database from Google; security rules decide who may read or write each piece of data.</p>
 <h2>Think of it like</h2>
 <p class="like">A shared apartment building. Anyone can see the building&#x27;s address, but each tenant&#x27;s key only opens their own flat.</p>
+<figure class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="Rules sit between every request and your data"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="40" width="170" height="60" rx="2" class=""/><text x="109" y="64" text-anchor="middle" class="b">Abhi (uid A)</text><text x="109" y="81" text-anchor="middle" class="sub">signed in</text><rect x="300" y="40" width="160" height="150" rx="2" class="acc"/><text x="380" y="109" text-anchor="middle" class="b">Rules</text><text x="380" y="126" text-anchor="middle" class="sub">auth.uid == uid ?</text><rect x="566" y="30" width="170" height="56" rx="2" class=""/><text x="651" y="52" text-anchor="middle" class="b">users/A</text><text x="651" y="69" text-anchor="middle" class="sub">her kitchen</text><rect x="566" y="130" width="170" height="56" rx="2" class=""/><text x="651" y="152" text-anchor="middle" class="b">users/B</text><text x="651" y="169" text-anchor="middle" class="sub">someone else&#x27;s</text><path d="M198 70 L296 70" marker-end="url(#ah)"/><text x="247" y="62" text-anchor="middle" class="lbl">read users/A</text><path d="M198 92 L296 150" marker-end="url(#ah)"/><text x="247" y="113" text-anchor="middle" class="lbl">read users/B</text><path d="M464 60 L562 58" marker-end="url(#ah)"/><text x="513" y="51" text-anchor="middle" class="lbl">✓ allowed</text><path d="M464 150 L562 158" marker-end="url(#ah)"/><text x="513" y="146" text-anchor="middle" class="lbl">✕ denied</text><text x="380" y="218" text-anchor="middle" class="sub">The check runs on Google&#x27;s side, for every single read and write.</text></svg><figcaption>Rules sit between every request and your data</figcaption></figure>
 <h2>How it works</h2>
 <p><b>Firebase Authentication</b> handles login, such as "Sign in with Google", and gives each person a user ID (<code>uid</code>).</p>
 <p><b>Firestore</b> stores data as <b>documents</b> (like JSON objects) inside <b>collections</b> (like folders), such as <code>users/{uid}</code>.</p>
 <p>The browser talks to Firestore directly, and the project's address is public. So the <b>rules</b> are what keep data safe. They're checked on Google's side for every single read and write.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>A signed-in person&#x27;s request arrives with their user ID.</li><li>Firestore finds the rule for that document path (users/{uid}).</li><li>The rule&#x27;s condition is checked: is the person signed in, and is it their own uid?</li><li>Only if it&#x27;s true does the read or write happen. Everything not allowed is denied.</li></ol>
 <h2>Try it</h2>
 <pre><code>match /users/{uid} {
   allow read, write: if request.auth != null
                      &amp;&amp; request.auth.uid == uid;
 }</code></pre>
 <p>That rule means: you can only touch the document whose name is your own user ID. In the Firebase console, use the Rules Playground to test reading someone else's document. It should be denied.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Leaving test-mode rules (&quot;allow read, write: if true&quot;) in place: anyone can wipe everything.</li><li>Thinking the API key in your code is the secret: it isn&#x27;t, the rules are the lock.</li><li>Not testing rules: use the Rules Playground to try an allowed and a denied request.</li></ul>
 <h2>Where I used it</h2>
 <p><a href="https://github.com/abhiramiramadas/kadala">Kadala</a> keeps each person's kitchen at <code>users/{uid}</code> with exactly that rule. <a href="https://github.com/abhiramiramadas/LostandFound">LostandFound</a> lets anyone read posts, but keeps each post's owner token private so only the poster can mark it returned.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/kadala.html">Kadala</a><a href="../projects/lostandfound.html">LostandFound</a><a href="../projects/underthesamesky.html">Still With You</a><a href="../projects/observations.html">observations</a></div>

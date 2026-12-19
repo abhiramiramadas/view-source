@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI agents and tool use: View Source</title>
+<meta name="description" content="An AI agent is a language model that works in a loop: it decides on a step, uses a tool (like running a query), reads the result, and decides the next step.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="30" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">AI · used in DataSleuth · note 26</div>
+<h1>AI agents and tool use</h1>
+<p class="one">An AI agent is a language model that works in a loop: it decides on a step, uses a tool (like running a query), reads the result, and decides the next step.</p>
+<h2>Think of it like</h2>
+<p class="like">A detective with a notebook. Form a hunch, check a record, update the notes, check the next record, until the case holds up.</p>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="An agent&#x27;s loop, with a checker that doesn&#x27;t trust it"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="90" width="160" height="64" rx="2" class=""/><text x="104" y="126" text-anchor="middle" class="b">Question</text><rect x="300" y="30" width="170" height="64" rx="2" class="acc"/><text x="385" y="56" text-anchor="middle" class="b">Claude</text><text x="385" y="73" text-anchor="middle" class="sub">decides next step</text><rect x="586" y="30" width="150" height="64" rx="2" class=""/><text x="661" y="56" text-anchor="middle" class="b">Tool</text><text x="661" y="73" text-anchor="middle" class="sub">run_query()</text><rect x="300" y="160" width="170" height="64" rx="2" class=""/><text x="385" y="186" text-anchor="middle" class="b">Checker</text><text x="385" y="203" text-anchor="middle" class="sub">re-runs every query</text><rect x="586" y="160" width="150" height="64" rx="2" class=""/><text x="661" y="186" text-anchor="middle" class="b">Report</text><text x="661" y="203" text-anchor="middle" class="sub">verified only</text><path d="M188 110 L296 70" marker-end="url(#ah)"/><path d="M474 52 L582 52" marker-end="url(#ah)"/><text x="528" y="44" text-anchor="middle" class="lbl">call</text><path d="M582 76 L474 76" marker-end="url(#ah)"/><text x="528" y="92" text-anchor="middle" class="lbl">result</text><path d="M385 98 L385 156" marker-end="url(#ah)"/><text x="393" y="131" text-anchor="start" class="lbl">write report</text><path d="M474 192 L582 192" marker-end="url(#ah)"/><text x="528" y="184" text-anchor="middle" class="lbl">all true</text><path d="M300 206 L230 206" marker-end="url(#ah)"/><text x="230" y="230" text-anchor="middle" class="acc">a claim fails → back to Claude</text></svg><figcaption>An agent&#x27;s loop, with a checker that doesn&#x27;t trust it</figcaption></figure>
+<h2>How it works</h2>
+<p>You give the model a list of <b>tools</b> it may call, each with a name and inputs, like <code>run_query(code)</code> or <code>make_chart(...)</code>. Your program actually runs the tool and hands back the result.</p>
+<p>The loop repeats until the model says it's done, with limits on the number of steps.</p>
+<p>DataSleuth adds two safety rules: queries run in a <b>sandbox</b> that only allows a whitelist of pandas syntax (no file access, no imports), and an independent <b>checker</b> re-runs every query behind every claim before the report is published.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Describe the tools the model may use.</li><li>Send the question; the model replies with a tool call instead of an answer.</li><li>Your code runs the tool safely and sends back the result.</li><li>Repeat until it writes the report, then verify every claim before publishing.</li></ol>
+<h2>Try it</h2>
+<p>Read DataSleuth's <code>outputs/</code> folder on GitHub: each case study has the report and a <code>trace.json</code> listing every step the agent took.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Letting the model run any code it writes.</li><li>No step limit: agents can loop forever (and spend money).</li><li>Publishing what the model says without checking it.</li></ul>
+<h2>Where I used it</h2>
+<p><a href="https://github.com/abhiramiramadas/datasleuth">DataSleuth</a> answers questions about real datasets (India's CO2, solar growth, graduate pay) and only publishes numbers the checker verified.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/datasleuth.html">DataSleuth</a></div>
+<div class="nextprev"><a href="object-detection.html">← Object detection with YOLO</a><a href="bot-detection.html">Telling people from bots →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

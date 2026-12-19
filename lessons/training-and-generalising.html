@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training: memorising vs understanding: View Source</title>
+<meta name="description" content="Training a model means showing it examples and nudging it to make fewer mistakes; the real test is how it does on examples it never saw.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="28" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Machine learning · used in Grokscope, SkillSpan, calorie burn · note 24</div>
+<h1>Training: memorising vs understanding</h1>
+<p class="one">Training a model means showing it examples and nudging it to make fewer mistakes; the real test is how it does on examples it never saw.</p>
+<h2>Think of it like</h2>
+<p class="like">Studying for an exam. Memorising last year&#x27;s answers gets full marks on those questions and fails new ones; understanding the method handles both.</p>
+<figure class="fig"><svg viewBox="0 0 760 240" role="img" aria-label="Memorising first, understanding later (Grokscope&#x27;s run, simplified)"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><line x1="60" y1="190" x2="720" y2="190"/><line x1="60" y1="190" x2="60" y2="30"/><text x="48" y="40" text-anchor="end" class="sub">100%</text><text x="48" y="192" text-anchor="end" class="sub">0%</text><text x="720" y="214" text-anchor="end" class="sub">training steps →</text><path d="M60 190 C80 40, 100 36, 720 36" style="stroke:#ececec"/><path d="M60 186 L340 182 C400 178, 420 40, 470 38 L720 36" style="stroke:var(--accent)"/><text x="160" y="58" text-anchor="start" class="lbl">training accuracy: memorised fast</text><text x="500" y="120" text-anchor="start" class="acc">test accuracy: jumps when it groks</text><line x1="455" y1="40" x2="455" y2="190" stroke-dasharray="4 4"/></svg><figcaption>Memorising first, understanding later (Grokscope&#x27;s run, simplified)</figcaption></figure>
+<h2>How it works</h2>
+<p>Data is split into a <b>training set</b> (to learn from) and a <b>test set</b> (kept hidden to check it). The <b>loss</b> measures how wrong the model is; training lowers it step by step.</p>
+<p>If training accuracy is high but test accuracy is low, the model has <b>memorised</b> (overfitting). In Grokscope, the network memorised modular addition in 200 steps, scored under 3% on new pairs, then thousands of steps later suddenly reached 99%: it had <b>grokked</b> a real method.</p>
+<p><b>Weight decay</b>, a gentle push towards small numbers, made memorising expensive and the real method cheaper.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Split the data into training and test sets.</li><li>Show the model a batch of training examples and measure the loss.</li><li>Nudge every weight a little in the direction that lowers the loss (gradient descent).</li><li>Repeat thousands of times, checking the test set now and then. Trust the test number, not the training one.</li></ol>
+<h2>Try it</h2>
+<p>Open <a href="https://abhiramiramadas.github.io/grokscope/">Grokscope</a> and drag the timeline from step 0 to 6,000. Watch the two curves (training and test) split apart, then come back together.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Testing on the same data you trained on.</li><li>Stopping as soon as training accuracy is perfect.</li><li>Reporting one lucky run: SkillSpan and Attention Atlas use several random seeds.</li></ul>
+<h2>Where I used it</h2>
+<p><a href="https://github.com/abhiramiramadas/grokscope">Grokscope</a> shows memorising turning into understanding. <a href="https://github.com/abhiramiramadas/skillspan-repro">SkillSpan reproduction</a> reports scores only on held-out job postings. My first ML project predicted calories burned from exercise data.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/attention-atlas.html">Attention Atlas</a><a href="../projects/grokscope.html">Grokscope</a><a href="../projects/skillspan-repro.html">SkillSpan reproduction</a><a href="../projects/aiseeyou.html">AiSeeYou</a></div>
+<div class="nextprev"><a href="transformers-and-attention.html">← Transformers and attention</a><a href="object-detection.html">Object detection with YOLO →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

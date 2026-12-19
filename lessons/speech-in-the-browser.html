@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speech recognition in the browser: View Source</title>
+<meta name="description" content="Modern browsers can turn what you say into text, live, with a few lines of JavaScript and the visitor&#x27;s permission to use the microphone.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="33" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">The browser · used in Speakeasy, Kadala, MiniBot · note 29</div>
+<h1>Speech recognition in the browser</h1>
+<p class="one">Modern browsers can turn what you say into text, live, with a few lines of JavaScript and the visitor&#x27;s permission to use the microphone.</p>
+<h2>Think of it like</h2>
+<p class="like">A friend taking notes while you talk, showing their best guess as you go and fixing it when you finish the sentence.</p>
+<figure class="fig"><svg viewBox="0 0 760 190" role="img" aria-label="From voice to text, inside the browser"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="56" width="136" height="64" rx="2" class=""/><text x="92" y="82" text-anchor="middle" class="b">You speak</text><text x="92" y="99" text-anchor="middle" class="sub">&quot;two eggs, one onion&quot;</text><path d="M164 88 L212 88" marker-end="url(#ah)"/><rect x="216" y="56" width="136" height="64" rx="2" class=""/><text x="284" y="82" text-anchor="middle" class="b">Mic</text><text x="284" y="99" text-anchor="middle" class="sub">you allow it</text><path d="M356 88 L404 88" marker-end="url(#ah)"/><rect x="408" y="56" width="136" height="64" rx="2" class="acc"/><text x="476" y="82" text-anchor="middle" class="b">Speech recognition</text><text x="476" y="99" text-anchor="middle" class="sub">en-IN</text><path d="M548 88 L596 88" marker-end="url(#ah)"/><rect x="600" y="56" width="136" height="64" rx="2" class=""/><text x="668" y="82" text-anchor="middle" class="b">Text</text><text x="668" y="99" text-anchor="middle" class="sub">2 eggs, 1 onion</text><text x="380" y="160" text-anchor="middle" class="sub">Needs https and a browser that supports it</text></svg><figcaption>From voice to text, inside the browser</figcaption></figure>
+<h2>How it works</h2>
+<p><code>new SpeechRecognition()</code> (or <code>webkitSpeechRecognition</code> in Chrome) starts listening once the visitor allows the mic. It sends back <b>interim</b> results (quick guesses) and <b>final</b> results (settled text).</p>
+<p>Setting <code>lang = "en-IN"</code> tunes it to Indian English. It only works on secure pages (https or localhost), and support varies: Chrome and Edge have it, some browsers don't.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Check the browser supports it (hide the button if not).</li><li>Create the recogniser, set the language, start it on a button press.</li><li>Show interim results as they arrive, keep the final ones.</li><li>Stop on a second press, and handle errors like a blocked mic.</li></ol>
+<h2>Try it</h2>
+<pre><code>const r = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+r.lang = "en-IN"; r.onresult = e =&gt; console.log(e.results[0][0].transcript);
+r.start();</code></pre>
+<p>Paste it into Chrome's console on any https page, allow the mic, and say a sentence.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Opening the page from a file: the mic is blocked off https.</li><li>Starting without a clear button press, which browsers refuse.</li><li>Assuming every browser supports it.</li></ul>
+<h2>Where I used it</h2>
+<p><a href="https://github.com/abhiramiramadas/say-something">Speakeasy</a> listens while you practise talking. Kadala's 🎤 button lets you say the ingredients from a reel. <a href="https://github.com/abhiramiramadas/minibot">MiniBot</a> takes voice input.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/kadala.html">Kadala</a><a href="../projects/say-something.html">Speakeasy</a><a href="../projects/minibot.html">MiniBot</a></div>
+<div class="nextprev"><a href="email-and-imap.html">← Reading email with IMAP</a><a href="rss-feed.html">RSS feed →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

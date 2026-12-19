@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git, commits and pull requests: View Source</title>
+<meta name="description" content="Git saves snapshots of your project over time, and GitHub is where those snapshots live online so others can see and suggest changes.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="19" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Tools · used in every repo · note 15</div>
+<h1>Git, commits and pull requests</h1>
+<p class="one">Git saves snapshots of your project over time, and GitHub is where those snapshots live online so others can see and suggest changes.</p>
+<h2>Think of it like</h2>
+<p class="like">A save button with a time machine. Every save keeps a labelled copy, and you can go back to any of them.</p>
+<figure class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="Saving work with Git, and the history it builds"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="40" width="136" height="60" rx="2" class=""/><text x="92" y="74" text-anchor="middle" class="b">edit files</text><path d="M164 70 L212 70" marker-end="url(#ah)"/><rect x="216" y="40" width="136" height="60" rx="2" class=""/><text x="284" y="64" text-anchor="middle" class="b">git add</text><text x="284" y="81" text-anchor="middle" class="sub">choose what to save</text><path d="M356 70 L404 70" marker-end="url(#ah)"/><rect x="408" y="40" width="136" height="60" rx="2" class="acc"/><text x="476" y="64" text-anchor="middle" class="b">git commit</text><text x="476" y="81" text-anchor="middle" class="sub">snapshot + message</text><path d="M548 70 L596 70" marker-end="url(#ah)"/><rect x="600" y="40" width="136" height="60" rx="2" class=""/><text x="668" y="64" text-anchor="middle" class="b">git push</text><text x="668" y="81" text-anchor="middle" class="sub">upload to GitHub</text><line x1="40" y1="160" x2="720" y2="160"/><circle cx="80" cy="160" r="7"/><circle cx="200" cy="160" r="7"/><circle cx="320" cy="160" r="7"/><circle cx="440" cy="160" r="7"/><circle cx="560" cy="160" r="7"/><circle cx="680" cy="160" r="7"/><circle cx="680" cy="160" r="7" class="acc"/><text x="380" y="196" text-anchor="middle" class="sub">main branch: every dot is a commit you can go back to</text><text x="80" y="140" text-anchor="middle" class="sub">first</text><text x="680" y="140" text-anchor="middle" class="acc">today</text></svg><figcaption>Saving work with Git, and the history it builds</figcaption></figure>
+<h2>How it works</h2>
+<p>A <b>commit</b> is one snapshot of all your files plus a message saying what changed. A <b>repository</b> is the project folder and every commit ever made.</p>
+<p><b>Push</b> uploads your new commits to GitHub. <b>Pull</b> downloads commits made somewhere else (another laptop, a GitHub Action, a collaborator).</p>
+<p>A <b>branch</b> is a separate line of commits, so you can try something without touching the main version. A <b>pull request (PR)</b> is someone saying "here are my commits, please merge them into yours", with a page to review and discuss them first.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Change some files.</li><li>git add picks which changes go into the next snapshot.</li><li>git commit -m &quot;message&quot; saves the snapshot with a note.</li><li>git push sends it to GitHub. If GitHub has commits you don&#x27;t, git pull first.</li></ol>
+<h2>Try it</h2>
+<pre><code>git add README.md
+git commit -m "Explain how the parser works"
+git push</code></pre>
+<p>Open any of your repos on GitHub, click the clock icon (commits), and read your own project's history from the first commit.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Huge commits called &quot;update&quot;: small commits with clear messages are a diary you&#x27;ll thank yourself for.</li><li>Committing secrets: once pushed, assume they&#x27;re public, and rotate them.</li><li>Pushing while a robot (like a daily Action) also commits: pull first, or the push is rejected.</li></ul>
+<h2>Where I used it</h2>
+<p>Every project. The Margins commits a new edition every morning by itself. <a href="https://github.com/abhiramiramadas/LostandFound">LostandFound</a> had a pull request from a contributor, which I reviewed, fixed a bug in, and merged.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/the-margins.html">The Margins</a><a href="../projects/lostandfound.html">LostandFound</a></div>
+<div class="nextprev"><a href="pwa-and-service-workers.html">← PWA and service workers</a><a href="databases.html">Databases: SQLite, Redis and Postgres →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

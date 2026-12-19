@@ -8,7 +8,9 @@ The tech behind the things I've built, explained plainly: one idea per page, an 
 
 ## Notes so far
 
-RSS feeds · APIs · JSON · HTTP and status codes · CORS · serverless functions · API keys and secrets · localStorage · Firebase and security rules · GitHub Actions and cron · static sites and GitHub Pages · regular expressions · LLMs and prompts · PWAs and service workers
+RSS feeds · APIs · JSON · HTTP and status codes · CORS · serverless functions · API keys and secrets · localStorage · Firebase and security rules · GitHub Actions and cron · static sites and GitHub Pages · regular expressions · LLMs and prompts · PWAs and service workers · Git and pull requests · databases (SQLite, Redis, Postgres) · web scraping · time zones and UTC · canvas and dithering · React and build tools · push notifications · command-line tools and exit codes · Transformers and attention · training vs memorising · object detection (YOLO) · AI agents and tool use · telling people from bots · reading email with IMAP · speech recognition in the browser
+
+Every note has a drawn figure, an everyday comparison, how it works, step by step, something to try, common mistakes, and where it's used in my own projects.
 
 ## Projects
 

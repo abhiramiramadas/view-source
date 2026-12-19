@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,13 +21,18 @@
 <p class="one">A large language model is an AI that reads and writes text; a prompt is the plain-language instruction you give it.</p>
 <h2>Think of it like</h2>
 <p class="like">Briefing a new assistant. Vague instructions get vague work; a clear brief with an example of the result gets what you wanted.</p>
+<figure class="fig"><svg viewBox="0 0 760 210" role="img" aria-label="From a prompt to something your app can use"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="50" width="136" height="72" rx="2" class=""/><text x="92" y="72" text-anchor="middle" class="b">Video + prompt</text><text x="92" y="89" text-anchor="middle" class="sub">&quot;return JSON: title,</text><text x="92" y="104" text-anchor="middle" class="sub">ingredients, steps&quot;</text><path d="M164 86 L212 86" marker-end="url(#ah)"/><text x="188" y="78" text-anchor="middle" class="lbl">sent</text><rect x="216" y="50" width="136" height="72" rx="2" class=""/><text x="284" y="72" text-anchor="middle" class="b">Gemini</text><text x="284" y="89" text-anchor="middle" class="sub">reads, listens</text><text x="284" y="104" text-anchor="middle" class="sub">writes</text><path d="M356 86 L404 86" marker-end="url(#ah)"/><text x="380" y="78" text-anchor="middle" class="lbl">answer</text><rect x="408" y="50" width="136" height="72" rx="2" class=""/><text x="476" y="80" text-anchor="middle" class="b">JSON</text><text x="476" y="97" text-anchor="middle" class="sub">{title, ingredients…}</text><path d="M548 86 L596 86" marker-end="url(#ah)"/><text x="572" y="78" text-anchor="middle" class="lbl">shown</text><rect x="600" y="50" width="136" height="72" rx="2" class="acc"/><text x="668" y="72" text-anchor="middle" class="b">Review screen</text><text x="668" y="89" text-anchor="middle" class="sub">a person checks</text><text x="668" y="104" text-anchor="middle" class="sub">guessed amounts</text><text x="380" y="170" text-anchor="middle" class="sub">The prompt decides the shape. A person decides if it&#x27;s right.</text></svg><figcaption>From a prompt to something your app can use</figcaption></figure>
 <h2>How it works</h2>
 <p>You don't program an LLM step by step. You describe the job: what it's looking at, what to produce, in what shape, and what to do when unsure.</p>
 <p>For apps, ask for <b>JSON</b> with a fixed shape, so your code can read the answer instead of picking through sentences. Gemini has a setting for this: <code>responseMimeType: "application/json"</code>.</p>
 <p>Models can be <b>multimodal</b>: Gemini can watch a YouTube video or listen to audio, not just read text.</p>
 <p>They can be confidently wrong, so show the result to a person to check. Kadala marks guessed amounts for that reason.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Say what the model is looking at and what the job is.</li><li>Describe the exact output shape, ideally with an example.</li><li>Ask it to mark anything it guessed, and what to do if the input isn&#x27;t what you expected.</li><li>Turn on JSON output, read the answer in code, and show it to a person to confirm.</li></ol>
 <h2>Try it</h2>
 <p>Ask any chatbot: "Give me a recipe for egg curry as JSON with title, ingredients (name, grams) and steps. Only JSON." Then ask without the shape and compare.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Vague prompts (&quot;get the recipe&quot;) then blaming the model for vague answers.</li><li>Trusting numbers without checking: DataSleuth re-runs every query for this reason.</li><li>Hard-coding one model name forever: models get renamed and retired.</li></ul>
 <h2>Where I used it</h2>
 <p>The prompt in <a href="https://github.com/abhiramiramadas/kadala">Kadala</a>'s <code>api/extract.js</code> turns a cooking video into a recipe: ingredients with grams, steps, and a flag on every amount it had to guess.</p>
 <div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/kadala.html">Kadala</a><a href="../projects/newspaper.html">The Daily Abby</a><a href="../projects/datasleuth.html">DataSleuth</a></div>

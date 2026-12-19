@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>React, components and build tools: View Source</title>
+<meta name="description" content="React builds pages out of reusable components, and a build tool turns your source code into the plain files a browser can run.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="24" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Frontend · used in portfolionew, Droplet, UPSTREAM, FIELD · note 20</div>
+<h1>React, components and build tools</h1>
+<p class="one">React builds pages out of reusable components, and a build tool turns your source code into the plain files a browser can run.</p>
+<h2>Think of it like</h2>
+<p class="like">LEGO for interfaces. Make a brick once (a project card), then click it together a hundred times with different labels.</p>
+<figure class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="Components are reusable pieces; the build step packs them for the browser"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="24" y="40" width="210" height="70" rx="2" class=""/><text x="129" y="69" text-anchor="middle" class="b">Card({ name })</text><text x="129" y="86" text-anchor="middle" class="sub">one component</text><path d="M238 75 L300 75" marker-end="url(#ah)"/><text x="269" y="67" text-anchor="middle" class="lbl">used 3×</text><rect x="304" y="30" width="200" height="40" rx="2" class=""/><text x="404" y="54" text-anchor="middle" class="b">Card name=&quot;Kadala&quot;</text><rect x="304" y="78" width="200" height="40" rx="2" class=""/><text x="404" y="102" text-anchor="middle" class="b">Card name=&quot;Margins&quot;</text><rect x="304" y="126" width="200" height="40" rx="2" class=""/><text x="404" y="150" text-anchor="middle" class="b">Card name=&quot;Railway&quot;</text><path d="M508 100 L560 100" marker-end="url(#ah)"/><text x="534" y="92" text-anchor="middle" class="lbl">npm run build</text><rect x="564" y="70" width="172" height="60" rx="2" class="acc"/><text x="650" y="94" text-anchor="middle" class="b">dist/</text><text x="650" y="111" text-anchor="middle" class="sub">plain HTML, JS, CSS</text><text x="380" y="205" text-anchor="middle" class="sub">Write components, the build tool makes browser-ready files</text></svg><figcaption>Components are reusable pieces; the build step packs them for the browser</figcaption></figure>
+<h2>How it works</h2>
+<p>A <b>component</b> is a function that returns a piece of the page: <code>function Card({ name }) { return &lt;div&gt;{name}&lt;/div&gt; }</code>. That HTML-looking syntax is <b>JSX</b>.</p>
+<p><b>State</b> is data that can change (a counter, today's water). When it changes, React redraws only what's affected. Droplet keeps its state in a small store (Zustand) that any component can read.</p>
+<p>Browsers don't understand JSX or TypeScript directly, so a <b>build tool</b> (Vite, or Next.js for my XP portfolio) converts and bundles everything into plain HTML, CSS and JS before deploying. My plain-HTML sites skip this step entirely.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Split the page into pieces (header, card, list).</li><li>Write each piece as a component that takes inputs (props).</li><li>Keep changing data in state; React redraws when it changes.</li><li>npm run build makes a dist/ folder of plain files to deploy.</li></ol>
+<h2>Try it</h2>
+<pre><code>npm create vite@latest my-app -- --template react
+cd my-app &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
+<p>Open the address it prints, edit src/App.jsx, and watch the page update as you save.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Using React for a page that would be simpler as plain HTML.</li><li>Putting all state in one giant component.</li><li>Deploying the source folder instead of the built output.</li></ul>
+<h2>Where I used it</h2>
+<p>My Windows XP portfolio (<a href="https://github.com/abhiramiramadas/portfolionew">portfolionew</a>, Next.js), <a href="https://github.com/abhiramiramadas/droplet">Droplet</a> (React + TypeScript + Zustand), UPSTREAM's dashboard (React + Vite) and <a href="https://github.com/abhiramiramadas/field">FIELD</a>.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/upstream.html">UPSTREAM</a><a href="../projects/portfolionew.html">Windows XP portfolio</a><a href="../projects/field.html">FIELD</a><a href="../projects/droplet.html">Droplet</a></div>
+<div class="nextprev"><a href="canvas-and-dithering.html">← Canvas and dithering</a><a href="push-notifications.html">Push notifications: ntfy and Telegram →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

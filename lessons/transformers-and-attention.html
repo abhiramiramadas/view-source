@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformers and attention: View Source</title>
+<meta name="description" content="A Transformer is the kind of neural network behind modern AI; attention is how each word decides which other words to look at.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html">View Source</a><nav><a href="../index.html#notes">Notes</a><a href="../projects/index.html">Projects</a><a href="../glossary.html">Glossary</a><a href="../about.html">About</a><a href="https://github.com/abhiramiramadas">GitHub ↗</a></nav></header>
+<div class="strip"><canvas data-field="strip" data-seed="27" aria-hidden="true"></canvas></div>
+<article>
+<div class="label">Machine learning · used in Attention Atlas, Grokscope · note 23</div>
+<h1>Transformers and attention</h1>
+<p class="one">A Transformer is the kind of neural network behind modern AI; attention is how each word decides which other words to look at.</p>
+<h2>Think of it like</h2>
+<p class="like">Reading with a highlighter. To understand one word, you glance back at the few earlier words that matter most for it.</p>
+<figure class="fig"><svg viewBox="0 0 760 240" role="img" aria-label="A reversing head: each output looks back at the mirror-image input"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><text x="80" y="50" text-anchor="middle" class="b">a</text><text x="140" y="50" text-anchor="middle" class="b">b</text><text x="200" y="50" text-anchor="middle" class="b">b</text><text x="260" y="50" text-anchor="middle" class="b">f</text><text x="320" y="50" text-anchor="middle" class="b">c</text><text x="80" y="200" text-anchor="middle" class="b">c</text><text x="140" y="200" text-anchor="middle" class="b">f</text><text x="200" y="200" text-anchor="middle" class="b">b</text><text x="260" y="200" text-anchor="middle" class="b">b</text><text x="320" y="200" text-anchor="middle" class="b">a</text><path d="M80 180 L320 62" marker-end="url(#ah)"/><path d="M140 180 L260 62" marker-end="url(#ah)"/><path d="M200 180 L200 62" marker-end="url(#ah)"/><path d="M260 180 L140 62" marker-end="url(#ah)"/><path d="M320 180 L80 62" marker-end="url(#ah)"/><text x="560" y="60" text-anchor="start" class="sub">input tokens</text><text x="560" y="196" text-anchor="start" class="sub">output (reversed)</text><text x="560" y="128" text-anchor="start" class="lbl">each output token attends</text><text x="560" y="146" text-anchor="start" class="lbl">to its mirror position</text></svg><figcaption>A reversing head: each output looks back at the mirror-image input</figcaption></figure>
+<h2>How it works</h2>
+<p>Text is split into <b>tokens</b>, and each token becomes a list of numbers. In every attention layer, each token asks a question, compares it with every other token, and takes a weighted mix of the ones that answer best.</p>
+<p>A model has many <b>attention heads</b> working in parallel, each free to learn its own job. In Attention Atlas, one head learned to copy by looking straight down the diagonal; another reversed by looking along the opposite diagonal; for sorting, heads looked for matching letters wherever they were.</p>
+<p>But a pretty pattern isn't proof: switching that head off usually didn't hurt, because others backed it up. Testing by removing parts is called <b>ablation</b>.</p>
+<h2>Step by step</h2>
+<ol class="steps"><li>Split the text into tokens and turn each into numbers (an embedding).</li><li>Add position information so order isn&#x27;t lost.</li><li>In each layer, every token scores every other token and mixes in the best matches (attention).</li><li>After several layers, predict the next token, compare with the answer, and nudge all the numbers to do better next time.</li></ol>
+<h2>Try it</h2>
+<p>Open the <a href="https://abhiramiramadas.github.io/attention-atlas/">Attention Atlas</a>, pick the Reverse task and find the head whose grid has a line from top-right to bottom-left.</p>
+<h2>Common mistakes</h2>
+<ul class="mistakes"><li>Reading attention maps as explanations without testing (ablation).</li><li>Assuming each head has one human-meaningful job.</li><li>Comparing a tiny toy model&#x27;s behaviour with what huge models do.</li></ul>
+<h2>Where I used it</h2>
+<p><a href="https://github.com/abhiramiramadas/attention-atlas">Attention Atlas</a> builds one from scratch in PyTorch. <a href="https://github.com/abhiramiramadas/grokscope">Grokscope</a> uses a one-layer Transformer to show learning in slow motion.</p>
+<div class="label" style="margin-top:22px">Projects that use this</div><div class="chips"><a href="../projects/attention-atlas.html">Attention Atlas</a><a href="../projects/grokscope.html">Grokscope</a><a href="../projects/skillspan-repro.html">SkillSpan reproduction</a></div>
+<div class="nextprev"><a href="cli-and-exit-codes.html">← Command-line tools and exit codes</a><a href="training-and-generalising.html">Training: memorising vs understanding →</a></div>
+</article>
+<footer><span>© 2026 Abhirami Ramadas · notes from the build</span><span><a href="https://github.com/abhiramiramadas/view-source">View this site's source ↗</a></span></footer>
+</body>
+</html>

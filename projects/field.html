@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
-<script defer src="../site.js?v=5"></script>
+<link rel="stylesheet" href="../style.css?v=6">
+<script defer src="../site.js?v=6"></script>
 <script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
 </head>
 <body>
@@ -21,7 +21,7 @@
 <p class="one">A physics playground for emergent systems: gravity, a double pendulum, flocking and a free-form lab.</p>
 <dl class="meta"><dt>Built with</dt><dd>TypeScript · React · custom simulation engine</dd><dt>Live</dt><dd><a href="https://field-beta.vercel.app">field-beta.vercel.app ↗</a></dd><dt>Code</dt><dd><a href="https://github.com/abhiramiramadas/field">github.com/abhiramiramadas/field ↗</a></dd></dl>
 <div class="learned"><div class="label">One thing I learned</div><h3>Keep the engine separate from the screen</h3><p>The simulation core (<code>World</code>, <code>Body</code>, <code>Force</code>, <code>Integrator</code>) knows nothing about React or the page, so every experiment shares it. I also learned why the double pendulum uses RK4 integration: simple step-by-step updates drift and gain fake energy, RK4 stays accurate much longer.</p></div>
-
+<div class="label" style="margin-top:26px">Notes for this project</div><div class="chips"><a href="../lessons/react-and-build-tools.html">React, components and build tools</a></div>
 
 <div class="nextprev"><a href="index.html">← All projects</a><a href="../index.html#notes">The notes →</a></div>
 </article>
