@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CORS: View Source</title>
+<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
+<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<article>
+<h1>“CORS”</h1>
+<p class="cap">The web, used in Kadala, 2026</p>
+<p>A browser rule that stops a page on one site from reading answers from another site, unless that site allows it.</p>
+<h2>Think of it like</h2>
+<p>A building&#x27;s security desk. You can walk up to any office, but you only get in if that office has put your name on the list.</p>
+<h2>How it works</h2>
+<p>CORS stands for Cross-Origin Resource Sharing. An <b>origin</b> is a site's address: <code>https://abhiramiramadas.github.io</code> is one origin, <code>https://www.instagram.com</code> another.</p>
+<p>Without this rule, any page you visit could quietly read your email or bank pages in the background using your logins. So the browser blocks it by default.</p>
+<p>A server can allow certain origins by sending a header: <code>Access-Control-Allow-Origin: https://abhiramiramadas.github.io</code>. Servers you don't control won't do that for you, which is why some features need a <a href="serverless-functions.html">function</a> in the middle.</p>
+<h2>Try it</h2>
+<p>On any site, open the console and run <code>fetch("https://www.instagram.com")</code>. You'll see a red CORS error. Your browser is protecting you.</p>
+<h2>Where I used it</h2>
+<p>It's why <a href="https://github.com/abhiramiramadas/kadala">Kadala</a> can't read an Instagram reel from its link, and why <code>api/extract.js</code> names Kadala's site in its CORS header so only Kadala can use it.</p>
+<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="serverless-functions.html">Serverless function</a></p>
+</article>
+<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# View Source
+
+*notes from the build*
+
+The tech behind the things I've built, explained plainly: one idea per page, an everyday comparison, how it works, something small to try, and where it lives in my own code.
+
+**→ [abhiramiramadas.github.io/view-source](https://abhiramiramadas.github.io/view-source/)**
+
+## Notes so far
+
+RSS feeds · APIs · JSON · HTTP and status codes · CORS · serverless functions · API keys and secrets · localStorage · Firebase and security rules · GitHub Actions and cron · static sites and GitHub Pages · regular expressions · LLMs and prompts · PWAs and service workers
+
+## How it's made
+
+Plain HTML and one small stylesheet, on purpose. No framework, no build step: every page is a file in this repo. Hosted on GitHub Pages from the `main` branch.
+
+To add a note, copy any file in `lessons/`, change the words, and add a line for it on `index.html`.
+
+Built by [Abhirami Ramadas](https://github.com/abhiramiramadas).

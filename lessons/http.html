@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTP and status codes: View Source</title>
+<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
+<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<article>
+<h1>“HTTP and status codes”</h1>
+<p class="cap">The web, used in every site, 2026</p>
+<p>The way a browser or program asks a server for something, and the numbered answer it gets back.</p>
+<h2>Think of it like</h2>
+<p>Ordering at a counter. You say what you want (the request); they hand it over, or say &quot;sold out&quot; or &quot;staff only&quot; (the status).</p>
+<h2>How it works</h2>
+<p>Each request has a <b>method</b>. <code>GET</code> asks for something, like opening a page. <code>POST</code> sends something, like submitting a form.</p>
+<p>The server answers with a <b>status code</b>:</p>
+<ul><li><b>200</b> OK, here it is</li><li><b>301/302</b> it moved, go here instead</li><li><b>400</b> your request doesn't make sense</li><li><b>401</b> sign in first</li><li><b>403</b> you're not allowed</li><li><b>404</b> not found</li><li><b>405</b> wrong method (a GET where a POST was needed)</li><li><b>429</b> too many requests, slow down</li><li><b>500s</b> the server broke</li></ul>
+<h2>Try it</h2>
+<p>Open DevTools (F12), go to the <b>Network</b> tab and reload any page. Every line is one HTTP request. Click one and find its method and status code.</p>
+<h2>Where I used it</h2>
+<p>Kadala's recipe reader answers 405 to a GET, 401 when you're not signed in, and 429 after 20 reads in an hour. Seeing which code comes back tells you exactly what went wrong.</p>
+<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="cors.html">CORS</a></p>
+</article>
+<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+</body>
+</html>

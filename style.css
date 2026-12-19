@@ -1,0 +1,18 @@
+html{background:#fff;color:#000}
+body{font-family:"Times New Roman",Times,serif;font-size:19px;line-height:1.35;margin:0;padding:6px 10px 90px}
+a{color:#0000ee}a:visited{color:#551a8b}
+.top{font-size:14px}
+nav{text-align:center;font-size:23px;margin:72px 0 88px}
+.lede{font-size:23px;margin:0 0 110px 34px}
+.entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:96px 40px;padding:0 34px}
+.entry{font-size:15px;max-width:11em}
+article{max-width:33em;margin:0 auto}
+article h1{font-weight:normal;font-size:32px;margin:0}
+.cap{font-size:15px;margin:4px 0 40px}
+h2{font-weight:normal;font-style:italic;font-size:19px;margin:34px 0 6px}
+code,pre{font-family:"Courier New",Courier,monospace;font-size:15px}
+pre{white-space:pre-wrap;border-left:1px solid #000;padding-left:12px;margin:10px 0}
+ul{padding-left:20px}
+table{border-collapse:collapse;font-size:16px}td{vertical-align:top;padding:6px 16px 6px 0;border-top:1px solid #000}
+footer{margin-top:120px;font-size:14px;text-align:center}
+@media (max-width:600px){nav{font-size:20px;margin:48px 0 56px}.entries{gap:56px 24px;padding:0 10px}.lede{margin-left:10px}}

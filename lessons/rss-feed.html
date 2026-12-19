@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSS feed: View Source</title>
+<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
+<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<article>
+<h1>“RSS feed”</h1>
+<p class="cap">Data, used in The Margins, 2026</p>
+<p>A list of a website&#x27;s newest posts, written in a fixed format that programs can read.</p>
+<h2>Think of it like</h2>
+<p>A newspaper&#x27;s table of contents, posted on the door every morning. You don&#x27;t read the paper to know what&#x27;s new: you read the list.</p>
+<h2>How it works</h2>
+<p>Most blogs and every Substack publish a hidden page, usually at <code>/feed</code>. It isn't meant for people. It's XML, a text format of tags, with one <code>&lt;item&gt;</code> per post: its title, link, date and a summary.</p>
+<p>Reader apps like Feedly check these lists every few hours and show you anything new. No login, no account with the site, no algorithm deciding what you see.</p>
+<p>A file that lists many feeds at once is an <b>OPML</b> file. Reader apps can import one and follow everything in it.</p>
+<h2>Try it</h2>
+<pre>&lt;item&gt;
+  &lt;title&gt;i'd like to know you forever&lt;/title&gt;
+  &lt;link&gt;https://harlsrana.substack.com/p/...&lt;/link&gt;
+  &lt;pubDate&gt;Fri, 18 Dec 2026 09:12:00 GMT&lt;/pubDate&gt;
+&lt;/item&gt;</pre>
+<p>Open any Substack address with <code>/feed</code> on the end in your browser. Find the newest <code>&lt;title&gt;</code>. That's all a feed reader does.</p>
+<h2>Where I used it</h2>
+<p><a href="https://github.com/abhiramiramadas/the-margins">The Margins</a> reads 70 newsletters' feeds every morning to build a newspaper, and publishes its own feed at <code>feed.xml</code> so you can follow the paper itself.</p>
+<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="api.html">API</a></p>
+</article>
+<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+</body>
+</html>

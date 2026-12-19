@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>localStorage: View Source</title>
+<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
+<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<article>
+<h1>“localStorage”</h1>
+<p class="cap">The browser, used in Kadala, planner-2027, 2026</p>
+<p>A small storage box inside the browser where a website can keep data between visits.</p>
+<h2>Think of it like</h2>
+<p>A locker at the gym. It&#x27;s yours, it&#x27;s there when you come back, but only at that gym, and it&#x27;s emptied if the gym clears the lockers.</p>
+<h2>How it works</h2>
+<p>Every site gets its own localStorage, a few megabytes of text stored as name–value pairs. It survives refreshing and closing the browser.</p>
+<p>It only stores text, so you save data as <a href="json.html">JSON</a>: <code>localStorage.setItem("kadala.v1", JSON.stringify(state))</code>, and read it with <code>JSON.parse(localStorage.getItem("kadala.v1"))</code>.</p>
+<p>The catch: it lives in one browser on one device. Clear your browser data or switch phones and it's gone. For data that follows you, you need an account and a database.</p>
+<h2>Try it</h2>
+<p>Open the 2027 planner, press F12 → Application → Local Storage, and find your saved data. Change a value, reload, and watch the page change.</p>
+<h2>Where I used it</h2>
+<p><a href="https://github.com/abhiramiramadas/planner-2027">planner-2027</a> keeps everything in localStorage and has backup/restore to a file. <a href="https://github.com/abhiramiramadas/kadala">Kadala</a> saves there first, then syncs to Firebase when you're signed in.</p>
+<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="security-rules.html">Firebase and security rules</a></p>
+</article>
+<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regular expressions: View Source</title>
+<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
+<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<article>
+<h1>“Regular expressions”</h1>
+<p class="cap">Text, used in Kadala, The Margins, 2026</p>
+<p>A tiny pattern language for finding pieces of text, like &quot;a number followed by g or grams&quot;.</p>
+<h2>Think of it like</h2>
+<p>Ctrl+F with superpowers. Instead of one exact word, you describe the shape of what you&#x27;re looking for.</p>
+<h2>How it works</h2>
+<p>A few building blocks go a long way: <code>\d</code> any digit, <code>+</code> one or more, <code>\s*</code> any spaces, <code>(g|gm|grams)</code> one of these, <code>?</code> optional.</p>
+<p>So <code>\d+\s*(g|gm|grams)</code> matches "200g", "200 g" and "200 grams".</p>
+<p>Regex is powerful and hard to read, so keep patterns small and test them.</p>
+<h2>Try it</h2>
+<pre>"Add 200g chicken and 2 tbsp oil".match(/\d+\s*(g|tbsp)/g)
+// → ["200g", "2 tbsp"]</pre>
+<p>Paste that into your browser console. Then change it to also find "cup".</p>
+<h2>Where I used it</h2>
+<p><a href="https://github.com/abhiramiramadas/kadala">Kadala</a>'s <code>reel.js</code> uses regex to find amounts in a pasted caption. The Margins' <code>inbox.py</code> uses one to find each post's link inside a Substack email.</p>
+<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="prompts-and-llms.html">LLMs and prompts</a></p>
+</article>
+<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+</body>
+</html>

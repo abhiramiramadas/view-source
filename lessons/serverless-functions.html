@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serverless function: View Source</title>
+<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
+<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<article>
+<h1>“Serverless function”</h1>
+<p class="cap">Backend, used in Kadala, Railway, 2026</p>
+<p>One small file of code that runs on someone else&#x27;s computer only when its web address is called.</p>
+<h2>Think of it like</h2>
+<p>Calling a plumber instead of hiring one full-time. Nobody sits around waiting; someone shows up when you ring, does the job and leaves.</p>
+<h2>How it works</h2>
+<p>Your browser code is public: anyone can read it. When a feature needs a secret, or needs to reach a site the browser can't (see <a href="cors.html">CORS</a>), you put that part on a server.</p>
+<p>Serverless means you don't run the server yourself. On Vercel, a file at <code>api/extract.js</code> becomes the address <code>/api/extract</code>. Vercel starts it when a request arrives and stops it afterwards. It's free for small projects.</p>
+<p>The function can read secrets from <a href="api-keys-and-secrets.html">environment variables</a>, call other APIs, and send back only what the page needs.</p>
+<h2>Try it</h2>
+<pre>// api/hello.js on Vercel
+export default function handler(req, res) {
+  res.status(200).json({ today: new Date().toDateString() });
+}</pre>
+<p>Add that file to any repo connected to Vercel, push, and open <code>your-site.vercel.app/api/hello</code>.</p>
+<h2>Where I used it</h2>
+<p><a href="https://github.com/abhiramiramadas/kadala">Kadala</a>'s recipe reader checks you're signed in, then asks Gemini to watch a video, without the browser ever seeing the Gemini key. <a href="https://github.com/abhiramiramadas/railway">Railway</a>'s <code>/api/board</code> fetches train data with a hidden RailRadar key.</p>
+<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="api-keys-and-secrets.html">API keys and secrets</a></p>
+</article>
+<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Static sites and GitHub Pages: View Source</title>
+<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
+<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<article>
+<h1>“Static sites and GitHub Pages”</h1>
+<p class="cap">Hosting, used in most projects, 2026</p>
+<p>A static site is just files (HTML, CSS, JS, images) with no server code; GitHub Pages puts them online for free.</p>
+<h2>Think of it like</h2>
+<p>A printed poster versus a shop assistant. A poster shows everyone the same thing and costs nothing to keep up.</p>
+<h2>How it works</h2>
+<p>When someone opens a static site, the host just sends the files. All the clever parts run in the visitor's browser. That's why it's fast, free and hard to break.</p>
+<p><b>GitHub Pages</b> serves a repo's files at <code>username.github.io/repo-name</code>. You can deploy straight from the main branch, or have a GitHub Action build and upload the files.</p>
+<p>A <b>static site generator</b> is a script that builds those files from data ahead of time. The Margins is one: Python fetches the news, fills HTML templates, and saves finished pages.</p>
+<p>Pages can't run server code. For that you add a <a href="serverless-functions.html">serverless function</a> somewhere like Vercel.</p>
+<h2>Try it</h2>
+<p>This site is a static site. Right-click and choose <b>View Page Source</b>: that's the whole thing, nothing hidden.</p>
+<h2>Where I used it</h2>
+<p>Kadala, The Margins, planner-2027 and this site are on GitHub Pages. Railway and radar are on Vercel, because they need functions too.</p>
+<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="regex.html">Regular expressions</a></p>
+</article>
+<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+</body>
+</html>

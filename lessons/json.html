@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON: View Source</title>
+<meta name="description" content="View Source: notes from the build. The tech behind my projects, explained plainly.">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="view-source"></script>
+</head>
+<body>
+<div class="top">(c) Abhirami Ramadas. 2026 <a href="https://github.com/abhiramiramadas">GitHub</a>, <a href="https://abhiramiramadas.substack.com">Substack</a></div>
+<nav><a href="../index.html">View Source</a>, <a href="../glossary.html">Glossary</a>, <a href="../about.html">About</a>, <a href="https://github.com/abhiramiramadas">Projects</a>.</nav>
+<article>
+<h1>“JSON”</h1>
+<p class="cap">Data, used in everywhere, 2026</p>
+<p>A plain-text way of writing data that both people and programs can read.</p>
+<h2>Think of it like</h2>
+<p>A form with labelled boxes. Every value has a name next to it, so nobody has to guess what &quot;110&quot; means.</p>
+<h2>How it works</h2>
+<p>JSON stands for JavaScript Object Notation. It has only a few pieces: <b>objects</b> in <code>{ }</code> with <code>"name": value</code> pairs, <b>lists</b> in <code>[ ]</code>, text in quotes, numbers, <code>true</code>/<code>false</code> and <code>null</code>.</p>
+<p>Almost every API answers in JSON, and it's the easiest way to save data in a file or in the browser. In JavaScript, <code>JSON.stringify()</code> turns data into text and <code>JSON.parse()</code> turns it back.</p>
+<h2>Try it</h2>
+<pre>{
+  "name": "Onions",
+  "grams": 110,
+  "inKitchen": true,
+  "aka": ["savala", "pyaz"]
+}</pre>
+<p>Write a small JSON object about your favourite book, then paste it into a JSON checker (search "JSON validator"). Leave out a comma and see the error.</p>
+<h2>Where I used it</h2>
+<p>Kadala's saved kitchen, the 2027 planner's <code>seed.json</code>, The Margins' <code>preferences.json</code>, and every API answer in these projects.</p>
+<p style="margin-top:60px">← <a href="../index.html">All notes</a> &middot; next: <a href="http.html">HTTP and status codes</a></p>
+</article>
+<footer>notes from the build &middot; <a href="https://github.com/abhiramiramadas/view-source">source of this site</a></footer>
+</body>
+</html>
