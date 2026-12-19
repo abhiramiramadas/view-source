@@ -23,12 +23,12 @@
           // flowing ridgelines, like hills made of light
           for (let k = 0; k < opts.ridges; k++) {
             const base = opts.horizon + k * opts.spread;
-            const h = base + .07 * Math.sin(nx * (3 + k) + t * .25 + seed * k) + .05 * (noise(nx * 4 + k * 9 + seed, t * .08 + k) - .5);
+            const h = base + (opts.amp || .07) * Math.sin(nx * (2.2 + k * 1.3) + t * .22 + seed * k) + .06 * (noise(nx * 3 + k * 9 + seed, t * .07 + k) - .5);
             const d = (ny - h) / (opts.width * (1 + k * .35)); v += Math.exp(-d * d) * (opts.glow / (1 + k * .5));
           }
           // a soft orb
           if (opts.orb) { const dx = (nx - opts.orb[0]) * W / H, dy = ny - opts.orb[1]; v += .85 * Math.exp(-(dx * dx + dy * dy) / opts.orb[2]); }
-          v *= .55 + .9 * noise(nx * 18 + seed, ny * 18 - t * .05);
+          v *= .35 + .95 * noise(nx * 22 + seed, ny * 22 - t * .05);
           // the cursor lights up the dust near it
           const mx = x - mouse.x, my = y - mouse.y; v += .7 * Math.exp(-(mx * mx + my * my) / 5000);
           // a few stars
@@ -45,8 +45,8 @@
   }
   document.querySelectorAll('canvas[data-field]').forEach(c => {
     const kind = c.dataset.field, seed = Number(c.dataset.seed || 1);
-    if (kind === 'hero') field(c, { seed, cell: 3, ridges: 4, horizon: .34, spread: .12, width: .05, glow: .95, orb: [.72, .2, .006] });
-    else field(c, { seed, cell: 3, ridges: 3, horizon: .42, spread: .16, width: .09, glow: .8, orb: null });
+    if (kind === 'hero') field(c, { seed, cell: 3, ridges: 5, horizon: .26, spread: .085, width: .022, glow: .85, amp: .09, orb: [.74, .17, .004] });
+    else field(c, { seed, cell: 3, ridges: 3, horizon: .34, spread: .2, width: .05, glow: .75, amp: .12, orb: null });
   });
 
   // wires from the hub to each note window
